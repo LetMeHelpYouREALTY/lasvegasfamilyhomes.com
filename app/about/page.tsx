@@ -3,8 +3,21 @@ import Link from "next/link";
 import LuxuryShell from "@/components/luxury/LuxuryShell";
 import PageHero from "@/components/luxury/PageHero";
 import ImageSplit from "@/components/luxury/ImageSplit";
-import { aboutCopy, localBusinessJsonLd } from "@/lib/luxury";
+import { aboutCopy } from "@/lib/luxury";
 import { agentInfo } from "@/lib/site-config";
+import { buildMarketingPageGraph } from "@/lib/schema";
+
+const aboutGraph = buildMarketingPageGraph({
+  name: "About Las Vegas Family Homes",
+  description:
+    "Dr. Jan Duffy specializes in branded marketing for buyers, sellers, and leases across Las Vegas, Henderson, and Summerlin. License S.0197614.LLC.",
+  path: "/about",
+  breadcrumbs: [
+    { name: "Home", url: "/" },
+    { name: "About", url: "/about" },
+  ],
+  dateModified: new Date().toISOString().slice(0, 10),
+});
 
 export const metadata: Metadata = {
   title: "About Las Vegas Family Homes | Dr. Jan Duffy",
@@ -47,7 +60,7 @@ const services = [
 
 export default function AboutPage() {
   return (
-    <LuxuryShell jsonLd={localBusinessJsonLd} showNap>
+    <LuxuryShell jsonLd={aboutGraph} showNap>
       <PageHero
         title="Las Vegas Family Homes"
         subtitle="High-intent marketing, off-market access, and advisory representation for Las Vegas, Henderson, and Summerlin."

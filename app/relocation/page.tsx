@@ -407,8 +407,8 @@ export default function RelocationPage() {
                   a: "Las Vegas has diversified beyond gaming and hospitality. Major growth sectors include healthcare (Intermountain Health, UMC), technology (Switch, various startups), sports (Raiders, Golden Knights, Aces), logistics (Amazon), and professional services. The economy is growing faster than the national average.",
                 },
                 {
-                  q: "Is Las Vegas safe for families?",
-                  a: "Henderson Police and LVMPD both publish crime data online, so you can compare Summerlin, Green Valley, Inspirada, and any other neighborhood yourself. Dr. Jan can point you to those sources for any area you're considering.",
+                  q: "Where can I compare Las Vegas area crime and school data myself?",
+                  a: "Henderson Police and LVMPD publish crime data online; Clark County School District lists campus names by address. Compare Summerlin, Green Valley, Inspirada, or any street against those primary sources. Dr. Jan can point you to the links for areas you are touring.",
                 },
               ].map((faq, index) => (
                 <div key={index} className="bg-slate-50 rounded-lg p-6">

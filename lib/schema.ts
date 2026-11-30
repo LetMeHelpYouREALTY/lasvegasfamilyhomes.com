@@ -1,6 +1,6 @@
 /**
- * Schema.org Structured Data Generators for heyberkshire.com
- * Following Google's 2025 Structured Data Guidelines
+ * Schema.org Structured Data Generators for lasvegasfamilyhomes.com
+ * Following Google's structured data guidelines (verified 2026).
  *
  * @see https://schema.org
  * @see https://developers.google.com/search/docs/appearance/structured-data
@@ -63,13 +63,13 @@ export interface SeniorCommunityData {
 
 const BASE_URL = siteConfig.url;
 
-// Social media profiles (to be updated with actual URLs)
+// Social media profiles (agent-owned; keep in sync with GBP)
 export const socialProfiles = {
-  facebook: "https://www.facebook.com/heyberkshire",
-  instagram: "https://www.instagram.com/heyberkshire",
+  facebook: "https://www.facebook.com/drjanduffy",
+  instagram: "https://www.instagram.com/drjanduffy",
   linkedin: "https://www.linkedin.com/in/drjanduffy",
-  tiktok: "https://www.tiktok.com/@heyberkshire",
-  youtube: "https://www.youtube.com/@heyberkshire",
+  tiktok: "https://www.tiktok.com/@drjanduffy",
+  youtube: "https://www.youtube.com/@drjanduffy",
 };
 
 // ============================================================================

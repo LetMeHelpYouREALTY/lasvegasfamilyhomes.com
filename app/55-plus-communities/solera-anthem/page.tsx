@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Solera at Anthem - Intimate Guard-Gated 55+ in Henderson",
     description:
-      "Close-knit community with guard-gated security. Lower HOA fees, Henderson safety. From $380K. Dr. Jan Duffy, BHHS.",
+      "Guard-gated community with lower HOA fees in Henderson. From $380K. Dr. Jan Duffy, BHHS Nevada Properties.",
     type: "website",
   },
 };

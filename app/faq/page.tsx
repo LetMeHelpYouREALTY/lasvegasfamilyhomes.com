@@ -128,8 +128,8 @@ const faqCategories = [
         a: "Absolutely! Our global network of 50,000+ agents makes relocations seamless. Dr. Jan can coordinate with BHHS agents in your current city while providing expert guidance on Las Vegas neighborhoods, schools, and communities.",
       },
       {
-        q: "What are the best neighborhoods for families?",
-        a: "Summerlin, Henderson (Green Valley, Inspirada), and Centennial Hills are top choices for families, offering nearby public schools, parks, and community amenities. Dr. Jan can match you with the right neighborhood based on your priorities.",
+        q: "Which Las Vegas areas have yards, parks, and named school campuses nearby?",
+        a: "Summerlin, Henderson (Green Valley, Inspirada), and Centennial Hills commonly list 3–5 bedroom homes with yards plus parks and Clark County School District campuses named on the MLS. Dr. Jan matches commute, bedroom count, and budget — not proxies.",
       },
       {
         q: "How is the cost of living in Las Vegas?",

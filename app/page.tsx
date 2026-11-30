@@ -12,7 +12,6 @@ import {
   aboutCopy,
   blogPosts,
   collectionCategories,
-  localBusinessJsonLd,
   marketPresence,
 } from "@/lib/luxury";
 import { DEFAULT_CONFIG } from "@/lib/domain-config";
@@ -91,12 +90,7 @@ const faqJsonLd = {
 export default function Home() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(localBusinessJsonLd),
-        }}
-      />
+      {/* Entity graph (#organization/#website/#person) ships once from root layout */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}

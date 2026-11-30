@@ -726,48 +726,11 @@ export function buildHomeSearchJsonLd(config: HomeSearchConfig) {
     { name: config.location.name, url: pageUrl },
   ];
 
-  const agent = {
-    "@context": "https://schema.org",
-    "@type": "RealEstateAgent",
-    "@id": `${siteConfig.url}#organization`,
-    name: `${agentInfo.name} - ${agentInfo.brokerage}`,
-    url: siteConfig.url,
-    telephone: agentInfo.phoneE164,
-    email: agentInfo.email,
-    image: `${siteConfig.url}/images/dr-jan-duffy.jpg`,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: officeInfo.address.street,
-      addressLocality: officeInfo.address.city,
-      addressRegion: officeInfo.address.state,
-      postalCode: officeInfo.address.zip,
-      addressCountry: "US",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: officeInfo.coordinates.lat,
-      longitude: officeInfo.coordinates.lng,
-    },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "09:00",
-        closes: "18:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: "Saturday",
-        opens: "10:00",
-        closes: "16:00",
-      },
-    ],
-    areaServed: ["Las Vegas", "Henderson", "Summerlin", "North Las Vegas"],
-  };
-
+  // Reuse sitewide entity @id from localBusinessJsonLd (root layout) — no duplicate agent node.
   const webPage = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
+    "@id": `${pageUrl}#webpage`,
     name: config.h1,
     description: config.description,
     url: pageUrl,
@@ -782,6 +745,7 @@ export function buildHomeSearchJsonLd(config: HomeSearchConfig) {
   const faq = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    "@id": `${pageUrl}#faq`,
     mainEntity: config.faqs.map((item) => ({
       "@type": "Question",
       name: item.question,
@@ -795,6 +759,7 @@ export function buildHomeSearchJsonLd(config: HomeSearchConfig) {
   const breadcrumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    "@id": `${pageUrl}#breadcrumb`,
     itemListElement: breadcrumbs.map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,
@@ -803,7 +768,7 @@ export function buildHomeSearchJsonLd(config: HomeSearchConfig) {
     })),
   };
 
-  return [agent, webPage, faq, breadcrumb];
+  return [webPage, faq, breadcrumb];
 }
 
 function buildIntro(

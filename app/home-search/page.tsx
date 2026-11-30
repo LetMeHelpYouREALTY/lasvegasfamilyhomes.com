@@ -14,6 +14,7 @@ import {
 } from "@/lib/home-search";
 import { agentInfo, officeInfo, siteConfig } from "@/lib/site-config";
 import OfficeListingsUnderHero from "@/components/realscout/OfficeListingsUnderHero";
+import { buildMarketingPageGraph } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Las Vegas Home Search | City, ZIP & Property Type Pages",
@@ -24,12 +25,40 @@ export const metadata: Metadata = {
   },
 };
 
+const hubGraph = buildMarketingPageGraph({
+  name: "Las Vegas Valley Home Search",
+  description:
+    "Browse every Las Vegas Valley home-search page — cities, communities, ZIPs, and nine property types — with live RealScout MLS listings. Dr. Jan Duffy, BHHS Nevada Properties. Call (702) 500-1955.",
+  path: "/home-search",
+  breadcrumbs: [
+    { name: "Home", url: "/" },
+    { name: "Home Search", url: "/home-search" },
+  ],
+  faqs: [
+    {
+      question: "How do I search live MLS listings on this site?",
+      answer:
+        "Use the RealScout search widget on this page or open /home-search/listings for the list + map experience. Call (702) 500-1955 to tour.",
+    },
+    {
+      question: "Can I filter by city, ZIP, or property type?",
+      answer:
+        "Yes. Choose a city or community, then a property type (single-family, condo, townhome, and more). ZIP pages are linked below for hyperlocal inventory.",
+    },
+  ],
+  dateModified: new Date().toISOString().slice(0, 10),
+});
+
 export default function HomeSearchHubPage() {
   const named = getNamedLocations();
   const zips = getZipLocations();
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(hubGraph) }}
+      />
       <Navbar />
       <main className="bg-white pt-24 pb-16">
         <div className="container mx-auto px-4">
@@ -40,9 +69,8 @@ export default function HomeSearchHubPage() {
             Las Vegas Valley Home Search
           </h1>
           <p className="mb-8 max-w-3xl text-lg text-slate-600">
-            Luxury Presence–style location pages, powered by RealScout widgets
-            instead of a custom MLS engine. Pick a city, community, or ZIP, then
-            a property type.
+            Live RealScout MLS pages by city, community, and ZIP — pick a
+            location, then a property type. Call {agentInfo.phone}.
           </p>
 
           <div

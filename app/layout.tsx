@@ -10,6 +10,7 @@ import { Analytics } from "@vercel/analytics/react";
 import Script from "next/script";
 import RealScoutScript from "@/components/realscout/RealScoutScript";
 import WidgetBeA11yFix from "@/components/a11y/WidgetBeA11yFix";
+import { localBusinessJsonLd } from "@/lib/luxury";
 
 const tenorSans = Tenor_Sans({
   subsets: ["latin"],
@@ -49,6 +50,13 @@ export default function RootLayout({
     <html lang="en" className={`${tenorSans.variable} ${montserrat.variable}`}>
       <head>
         <BotIdClient protect={BOTID_PROTECTED_ROUTES} />
+        {/* Sitewide entity graph once — pages reference #organization / #website / #person */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(localBusinessJsonLd),
+          }}
+        />
         {/* RealScout UMD loads once via RealScoutScript (afterInteractive, type=module) */}
         {/* Calendly + WidgetBe deferred past LCP */}
         <Script
