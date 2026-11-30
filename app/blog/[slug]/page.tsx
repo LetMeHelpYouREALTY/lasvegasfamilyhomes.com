@@ -113,7 +113,8 @@ export default async function BlogPostPage(props: PageProps) {
               <p key={p.slice(0, 24)}>{p}</p>
             ))}
             <p className="pt-6 text-xs uppercase tracking-luxury">
-              {agentInfo.name} · License {agentInfo.license} · {agentInfo.phone}
+              {agentInfo.name} · {agentInfo.brokerage} · License{" "}
+              {agentInfo.license} · {agentInfo.phone}
             </p>
           </div>
         </div>
