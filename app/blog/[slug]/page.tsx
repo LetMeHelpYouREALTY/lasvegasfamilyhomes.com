@@ -36,7 +36,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
   if (!post) return { title: "Article" };
   return {
     title: post.title,
-    description: post.excerpt,
+    description: `${post.excerpt} Dr. Jan Duffy, Berkshire Hathaway HomeServices Nevada Properties.`,
   };
 }
 
@@ -113,8 +113,8 @@ export default async function BlogPostPage(props: PageProps) {
               <p key={p.slice(0, 24)}>{p}</p>
             ))}
             <p className="pt-6 text-xs uppercase tracking-luxury">
-              {agentInfo.name} · {agentInfo.brokerage} · License{" "}
-              {agentInfo.license} · {agentInfo.phone}
+              {agentInfo.name} · Berkshire Hathaway HomeServices Nevada
+              Properties · License {agentInfo.license} · {agentInfo.phone}
             </p>
           </div>
         </div>
