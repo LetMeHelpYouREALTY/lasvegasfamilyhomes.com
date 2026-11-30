@@ -44,7 +44,7 @@ export default function OffMarketPage() {
           </div>
           <div
             dangerouslySetInnerHTML={{
-              __html: `<realscout-office-listings agent-encoded-id="${REALSCOUT_AGENT_ID}" sort-order="NEWEST" listing-status="For Sale" property-types=",SFR" price-min="800000"></realscout-office-listings>`,
+              __html: `<realscout-office-listings agent-encoded-id="${REALSCOUT_AGENT_ID}" sort-order="STATUS_AND_SIGNIFICANT_CHANGE" listing-status=",For Sale" property-types=",SFR" price-min="800000"></realscout-office-listings>`,
             }}
           />
           <MlsDisclaimer className="mt-10" />

@@ -39,6 +39,37 @@ const buyerSchema = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://www.lasvegasfamilyhomes.com/buyers#webpage",
+      name: "Home Buying Guide Las Vegas",
+      description:
+        "Looking to buy a home in Las Vegas? Dr. Jan Duffy with Berkshire Hathaway HomeServices Nevada Properties guides you through every step. Call (702) 500-1955.",
+      url: "https://www.lasvegasfamilyhomes.com/buyers",
+      isPartOf: { "@id": "https://www.lasvegasfamilyhomes.com#website" },
+      about: { "@id": "https://www.lasvegasfamilyhomes.com#organization" },
+      speakable: {
+        "@type": "SpeakableSpecification",
+        cssSelector: ["h1", "h2"],
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.lasvegasfamilyhomes.com/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Buyers",
+          item: "https://www.lasvegasfamilyhomes.com/buyers",
+        },
+      ],
+    },
+    {
       "@type": "Service",
       "@id": "https://www.lasvegasfamilyhomes.com/buyers#service",
       name: "Home Buying Services Las Vegas",

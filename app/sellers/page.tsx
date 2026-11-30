@@ -38,6 +38,37 @@ const sellerSchema = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://www.lasvegasfamilyhomes.com/sellers#webpage",
+      name: "Sell Your Las Vegas Home",
+      description:
+        "Sell your Las Vegas or Henderson home with Dr. Jan Duffy at Berkshire Hathaway HomeServices Nevada Properties. Call (702) 500-1955.",
+      url: "https://www.lasvegasfamilyhomes.com/sellers",
+      isPartOf: { "@id": "https://www.lasvegasfamilyhomes.com#website" },
+      about: { "@id": "https://www.lasvegasfamilyhomes.com#organization" },
+      speakable: {
+        "@type": "SpeakableSpecification",
+        cssSelector: ["h1", "h2"],
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.lasvegasfamilyhomes.com/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Sellers",
+          item: "https://www.lasvegasfamilyhomes.com/sellers",
+        },
+      ],
+    },
+    {
       "@type": "Service",
       "@id": "https://www.lasvegasfamilyhomes.com/sellers#service",
       name: "Home Selling Services Las Vegas",

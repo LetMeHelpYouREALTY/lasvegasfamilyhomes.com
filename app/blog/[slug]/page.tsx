@@ -49,37 +49,72 @@ export default async function BlogPostPage(props: PageProps) {
   const pageUrl = `https://www.lasvegasfamilyhomes.com/blog/${post.slug}`;
   const articleLd = {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "@id": `${pageUrl}#article`,
-    headline: post.title,
-    datePublished: post.date,
-    dateModified: post.date,
-    author: {
-      "@type": "Person",
-      "@id": "https://www.lasvegasfamilyhomes.com#person",
-      name: agentInfo.name,
-    },
-    publisher: {
-      "@type": "Organization",
-      "@id": "https://www.lasvegasfamilyhomes.com#organization",
-      name: agentInfo.brokerage,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: officeInfo.address.street,
-        addressLocality: officeInfo.address.city,
-        addressRegion: officeInfo.address.state,
-        postalCode: officeInfo.address.zip,
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        name: post.title,
+        description: post.excerpt,
+        url: pageUrl,
+        isPartOf: { "@id": "https://www.lasvegasfamilyhomes.com#website" },
+        about: { "@id": "https://www.lasvegasfamilyhomes.com#organization" },
+        datePublished: post.date,
+        dateModified: post.date,
       },
-    },
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": pageUrl,
-    },
-    image: post.image.startsWith("http")
-      ? post.image
-      : `https://www.lasvegasfamilyhomes.com${post.image}`,
-    description: post.excerpt,
-    inLanguage: "en-US",
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://www.lasvegasfamilyhomes.com/",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Blog",
+            item: "https://www.lasvegasfamilyhomes.com/blog",
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: post.title,
+            item: pageUrl,
+          },
+        ],
+      },
+      {
+        "@type": "BlogPosting",
+        "@id": `${pageUrl}#article`,
+        headline: post.title,
+        datePublished: post.date,
+        dateModified: post.date,
+        author: {
+          "@type": "Person",
+          "@id": "https://www.lasvegasfamilyhomes.com#person",
+          name: agentInfo.name,
+        },
+        publisher: {
+          "@type": "Organization",
+          "@id": "https://www.lasvegasfamilyhomes.com#organization",
+          name: "Berkshire Hathaway HomeServices Nevada Properties",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: officeInfo.address.street,
+            addressLocality: officeInfo.address.city,
+            addressRegion: officeInfo.address.state,
+            postalCode: officeInfo.address.zip,
+          },
+        },
+        mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
+        image: post.image.startsWith("http")
+          ? post.image
+          : `https://www.lasvegasfamilyhomes.com${post.image}`,
+        description: post.excerpt,
+        inLanguage: "en-US",
+      },
+    ],
   };
 
   return (

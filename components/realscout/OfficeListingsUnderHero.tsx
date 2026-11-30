@@ -20,7 +20,8 @@ function officeListingsHtml({
 }) {
   const priceMinAttr = priceMin ? ` price-min="${priceMin}"` : "";
   const priceMaxAttr = priceMax ? ` price-max="${priceMax}"` : "";
-  return `<realscout-office-listings agent-encoded-id="${REALSCOUT_AGENT_ID}" sort-order="NEWEST" listing-status="For Sale" property-types="${propertyTypes}"${priceMinAttr}${priceMaxAttr}></realscout-office-listings>`;
+  // Sort/status values match RealScout Marketing → Widgets export (2026).
+  return `<realscout-office-listings agent-encoded-id="${REALSCOUT_AGENT_ID}" sort-order="STATUS_AND_SIGNIFICANT_CHANGE" listing-status=",For Sale" property-types="${propertyTypes}"${priceMinAttr}${priceMaxAttr}></realscout-office-listings>`;
 }
 
 /**

@@ -6,6 +6,7 @@ import PageHero from "@/components/luxury/PageHero";
 import { REALSCOUT_AGENT_ID } from "@/lib/home-search";
 import { MlsDisclaimer } from "@/components/luxury/NapBlock";
 import { agentInfo, marketStats, siteConfig } from "@/lib/site-config";
+import { buildMarketingPageGraph } from "@/lib/schema";
 
 export type NeighborhoodLuxuryContent = {
   slug: string;
@@ -219,56 +220,54 @@ export default function NeighborhoodLuxuryPage({
 }) {
   const n = neighborhood;
   const pageUrl = `${siteConfig.url}/neighborhoods/${n.slug}`;
+  const path = `/neighborhoods/${n.slug}`;
+  const faqs = [
+    {
+      question: `What is the median home price in ${n.name}?`,
+      answer: `Site data shows a median around ${n.median} for ${n.name}. Confirm the latest comps with Dr. Jan Duffy at ${agentInfo.phone} before you write an offer.`,
+    },
+    {
+      question: `How do I search homes for sale in ${n.name}?`,
+      answer: `Use the live MLS search on this page or visit ${siteConfig.url}${n.searchHref}. Listings update through RealScout / GLVAR.`,
+    },
+    {
+      question: `What is the typical commute from ${n.name}?`,
+      answer: n.commute,
+    },
+  ];
+  const pageGraph = buildMarketingPageGraph({
+    name: n.h1,
+    description: `${n.subtitle} ${agentInfo.name}, ${agentInfo.brokerage}. Call ${agentInfo.phone}.`,
+    path,
+    breadcrumbs: [
+      { name: "Home", url: "/" },
+      { name: "Neighborhoods", url: "/neighborhoods" },
+      { name: n.name, url: path },
+    ],
+    faqs,
+    dateModified: new Date().toISOString().slice(0, 10),
+  });
   const placeLd = {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Place",
-        "@id": `${pageUrl}#place`,
-        name: `${n.name}, Las Vegas`,
-        description: n.subtitle,
-        url: pageUrl,
-        containedInPlace: {
-          "@type": "City",
-          name: "Las Vegas",
-        },
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${pageUrl}#faq`,
-        mainEntity: [
-          {
-            "@type": "Question",
-            name: `What is the median home price in ${n.name}?`,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: `Site data shows a median around ${n.median} for ${n.name}. Confirm the latest comps with Dr. Jan Duffy at ${agentInfo.phone} before you write an offer.`,
-            },
-          },
-          {
-            "@type": "Question",
-            name: `How do I search homes for sale in ${n.name}?`,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: `Use the live MLS search on this page or visit ${siteConfig.url}${n.searchHref}. Listings update through RealScout / GLVAR.`,
-            },
-          },
-          {
-            "@type": "Question",
-            name: `What is the typical commute from ${n.name}?`,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: n.commute,
-            },
-          },
-        ],
-      },
-    ],
+    "@type": "Place",
+    "@id": `${pageUrl}#place`,
+    name: `${n.name}, Las Vegas`,
+    description: n.subtitle,
+    url: pageUrl,
+    containedInPlace: {
+      "@type": "City",
+      name: "Las Vegas",
+    },
   };
 
   return (
-    <LuxuryShell jsonLd={placeLd}>
-      <PageHero title={n.h1} subtitle={n.subtitle} image={n.heroImage} />
+    <LuxuryShell jsonLd={[pageGraph, placeLd]} showNap>
+      <PageHero
+        title={n.h1}
+        subtitle={n.subtitle}
+        image={n.heroImage}
+        imageAlt={`${n.name} Las Vegas family homes exterior`}
+      />
       <section className="lp-section bg-white">
         <div className="lp-container grid items-center gap-10 md:grid-cols-2 md:gap-16">
           <div className="relative aspect-[4/3] overflow-hidden">

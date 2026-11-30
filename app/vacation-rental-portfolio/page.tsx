@@ -26,7 +26,7 @@ export default function VacationRentalsPage() {
         <div className="lp-container">
           <div
             dangerouslySetInnerHTML={{
-              __html: `<realscout-office-listings agent-encoded-id="${REALSCOUT_AGENT_ID}" sort-order="NEWEST" listing-status="For Sale" property-types=",SFR,MF,TC" price-min="700000"></realscout-office-listings>`,
+              __html: `<realscout-office-listings agent-encoded-id="${REALSCOUT_AGENT_ID}" sort-order="STATUS_AND_SIGNIFICANT_CHANGE" listing-status=",For Sale" property-types=",SFR,MF,TC" price-min="700000"></realscout-office-listings>`,
             }}
           />
           <p className="mt-6 text-center text-sm text-luxury-muted">

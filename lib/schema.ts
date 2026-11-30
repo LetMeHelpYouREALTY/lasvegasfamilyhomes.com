@@ -577,3 +577,70 @@ export function combineSchemas(...schemas: Record<string, unknown>[]) {
 export function schemaToJsonLd(schema: Record<string, unknown>): string {
   return JSON.stringify(schema);
 }
+
+/**
+ * Standard marketing-page graph: WebPage + BreadcrumbList + optional FAQPage,
+ * all linked to sitewide #website / #organization entity ids.
+ */
+export function buildMarketingPageGraph(opts: {
+  name: string;
+  description: string;
+  path: string;
+  breadcrumbs: BreadcrumbItem[];
+  faqs?: FAQItem[];
+  dateModified?: string;
+}): Record<string, unknown> {
+  const url = opts.path.startsWith("http")
+    ? opts.path
+    : `${BASE_URL}${opts.path.startsWith("/") ? opts.path : `/${opts.path}`}`;
+  const nodes: Record<string, unknown>[] = [
+    {
+      "@type": "WebPage",
+      "@id": `${url}#webpage`,
+      name: opts.name,
+      description: opts.description,
+      url,
+      isPartOf: { "@id": `${BASE_URL}#website` },
+      about: { "@id": `${BASE_URL}#organization` },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: `${BASE_URL}/images/dr-jan-duffy.jpg`,
+      },
+      ...(opts.dateModified ? { dateModified: opts.dateModified } : {}),
+      speakable: {
+        "@type": "SpeakableSpecification",
+        cssSelector: ["h1", "h2", ".hero-lede"],
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${url}#breadcrumb`,
+      itemListElement: opts.breadcrumbs.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        item: item.url.startsWith("http")
+          ? item.url
+          : `${BASE_URL}${item.url.startsWith("/") ? item.url : `/${item.url}`}`,
+      })),
+    },
+  ];
+  if (opts.faqs && opts.faqs.length > 0) {
+    nodes.push({
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      mainEntity: opts.faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
+    });
+  }
+  return {
+    "@context": "https://schema.org",
+    "@graph": nodes,
+  };
+}

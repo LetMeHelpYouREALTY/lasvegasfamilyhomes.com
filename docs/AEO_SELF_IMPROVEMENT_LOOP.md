@@ -67,7 +67,9 @@ If production still shows pre-merge score (~3/9), wait for deploy, then re-run `
 
 ## PageSpeed / CWV (mobile lab, Nov 30 2026)
 
-Baseline from [PSI mobile](https://pagespeed.web.dev/analysis/https-lasvegasfamilyhomes-com/8xv6gxhow8pjsw0jorjb87?hl=en&form_factor=mobile): Performance **96**, Accessibility **88**, Best Practices **92**, SEO **100**. LCP 1.8s (H1). Follow-ups in this PR: form labels, touch targets, CSP `font-src` for widgetbe.com, compressed hero JPEG, RealScout script gated (CDN 404). Re-run PSI after merge.
+Baseline from [PSI mobile](https://pagespeed.web.dev/analysis/https-lasvegasfamilyhomes-com/8xv6gxhow8pjsw0jorjb87?hl=en&form_factor=mobile): Performance **96**, Accessibility **88**, Best Practices **92**, SEO **100**. LCP 1.8s (H1).
+
+RealScout script (required once): `https://em.realscout.com/widgets/realscout-web-components.umd.js` (`type="module"`).
 
 ## GSC handoff
 

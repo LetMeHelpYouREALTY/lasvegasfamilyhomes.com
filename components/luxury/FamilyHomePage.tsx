@@ -5,6 +5,8 @@ import PageHero from "@/components/luxury/PageHero";
 import ConnectForm from "@/components/luxury/ConnectForm";
 import { MlsDisclaimer } from "@/components/luxury/NapBlock";
 import { nap } from "@/lib/luxury";
+import { siteConfig } from "@/lib/site-config";
+import { buildMarketingPageGraph } from "@/lib/schema";
 import type { FamilyHomePageContent } from "@/lib/family-home-pages";
 
 export default function FamilyHomePage({
@@ -12,22 +14,33 @@ export default function FamilyHomePage({
 }: {
   page: FamilyHomePageContent;
 }) {
-  const faqLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: page.faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.q,
-      acceptedAnswer: { "@type": "Answer", text: faq.a },
+  const path = `/${page.slug}`;
+  const description =
+    typeof page.metadata.description === "string"
+      ? page.metadata.description
+      : page.subtitle;
+  const pageGraph = buildMarketingPageGraph({
+    name: page.h1,
+    description,
+    path,
+    breadcrumbs: [
+      { name: "Home", url: "/" },
+      { name: page.h1, url: path },
+    ],
+    faqs: page.faqs.map((faq) => ({
+      question: faq.q,
+      answer: faq.a,
     })),
-  };
+    dateModified: new Date().toISOString().slice(0, 10),
+  });
 
   return (
-    <LuxuryShell jsonLd={[faqLd]} showNap>
+    <LuxuryShell jsonLd={[pageGraph]} showNap>
       <PageHero
         title={page.h1}
         subtitle={page.subtitle}
         image={page.heroImage}
+        imageAlt={`${page.h1} — Las Vegas Valley exterior`}
         compact={page.compact}
       >
         {page.heroCtas && (
@@ -117,7 +130,13 @@ export default function FamilyHomePage({
       {page.searchHtml && (
         <section className="lp-section bg-luxury-charcoal text-white">
           <div className="lp-container">
-            <h2 className="text-center text-white">Search Live MLS Listings</h2>
+            <h2 className="text-center text-white">
+              Search Live MLS Listings in Las Vegas
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-white/70">
+              RealScout + GLVAR inventory. Dr. Jan Duffy,{" "}
+              {siteConfig.name}. Call {nap.phone}.
+            </p>
             <div
               className="realscout-wrapper mt-10"
               dangerouslySetInnerHTML={{ __html: page.searchHtml }}
@@ -130,11 +149,15 @@ export default function FamilyHomePage({
       {page.faqs.length > 0 && (
         <section className="lp-section bg-white">
           <div className="lp-container max-w-3xl">
-            <h2 className="text-center">Questions</h2>
+            <h2 className="text-center">
+              Frequently Asked Questions About {page.h1}
+            </h2>
             <dl className="mt-10 space-y-8">
               {page.faqs.map((faq) => (
                 <div key={faq.q}>
-                  <dt className="font-serif text-xl">{faq.q}</dt>
+                  <dt>
+                    <h3 className="font-serif text-xl">{faq.q}</h3>
+                  </dt>
                   <dd className="mt-2 text-sm leading-7 text-luxury-muted">
                     {faq.a}
                   </dd>

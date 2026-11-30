@@ -19,8 +19,8 @@ function escapeAttr(value: string): string {
 export default function RealScoutOfficeListings({
   agentId,
   propertyTypes,
-  listingStatus = "For Sale",
-  sortOrder = "NEWEST",
+  listingStatus = ",For Sale",
+  sortOrder = "STATUS_AND_SIGNIFICANT_CHANGE",
   priceMin,
   priceMax,
 }: RealScoutOfficeListingsProps) {

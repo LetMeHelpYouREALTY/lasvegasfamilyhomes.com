@@ -18,6 +18,34 @@ import {
 import { DEFAULT_CONFIG } from "@/lib/domain-config";
 import { buildMetadata } from "@/lib/seo";
 import { REALSCOUT_AGENT_ID } from "@/lib/home-search";
+import { buildMarketingPageGraph } from "@/lib/schema";
+import { siteConfig } from "@/lib/site-config";
+
+const homePageGraph = buildMarketingPageGraph({
+  name: "Las Vegas Family Homes",
+  description:
+    "Search 3–5 bedroom Las Vegas family homes with yards in Summerlin, Henderson, and Clark County. Dr. Jan Duffy, Berkshire Hathaway HomeServices Nevada Properties. Call (702) 500-1955.",
+  path: "/",
+  breadcrumbs: [{ name: "Home", url: "/" }],
+  faqs: [
+    {
+      question: "Which Las Vegas areas does Dr. Jan Duffy cover?",
+      answer:
+        "Dr. Jan Duffy represents buyers and sellers across Las Vegas, Henderson, Summerlin, The Ridges, Skye Canyon, Centennial Hills, Inspirada, Green Valley, and Mountain's Edge.",
+    },
+    {
+      question: "Do you handle both sales and estate rentals?",
+      answer:
+        "Yes. The practice covers residential sales, luxury leases, vacation rentals, and off-market opportunities throughout the Las Vegas Valley.",
+    },
+    {
+      question: "How do I search live MLS listings?",
+      answer:
+        "Use the Home Search portal on this site. Listings are powered by RealScout and the Greater Las Vegas Association of REALTORS® MLS.",
+    },
+  ],
+  dateModified: new Date().toISOString().slice(0, 10),
+});
 
 export const metadata: Metadata = buildMetadata(
   {
@@ -73,6 +101,10 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homePageGraph) }}
+      />
       <Navbar />
       <main>
         <section className="relative flex min-h-[85vh] items-center justify-center overflow-hidden bg-luxury-charcoal text-white">
@@ -88,16 +120,14 @@ export default function Home() {
           <div className="absolute inset-0 bg-black/40" />
           <div className="relative z-10 mx-auto max-w-4xl px-6 pt-20 text-center">
             <h1 className="text-white">Las Vegas Family Homes</h1>
-            <h2 className="hero-lede mt-6 text-white/85">
+            <p className="hero-lede mt-6 text-white/85">
               3–5 Bedroom Houses with Yards Across the Valley
-            </h2>
+            </p>
             <p className="mx-auto mt-4 max-w-2xl font-sans text-sm leading-6 text-white/80 md:text-base">
               Search live MLS listings with Dr. Jan Duffy, Berkshire Hathaway
-              HomeServices Nevada Properties. Call (702) 500-1955.
+              HomeServices Nevada Properties. Call (702) 500-1955. Serving
+              Summerlin, Henderson, and master-planned streets valley-wide.
             </p>
-            <h3 className="hero-lede mt-3 !text-sm text-white/75 md:!text-base">
-              Search Summerlin, Henderson, and Master-Planned Streets
-            </h3>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-10">
               <Link
                 href="/family-homes"
@@ -181,7 +211,13 @@ export default function Home() {
 
         <section className="lp-section bg-white">
           <div className="lp-container">
-            <h2 className="mb-12 text-center">Market Presence</h2>
+            <h2 className="mb-3 text-center">
+              Las Vegas Neighborhoods We Cover
+            </h2>
+            <p className="mb-12 text-center text-sm text-luxury-muted">
+              Hyperlocal pages for Summerlin, Henderson, and valley communities
+              — {siteConfig.name}.
+            </p>
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
               {marketPresence.map((n) => (
                 <Link
@@ -213,7 +249,9 @@ export default function Home() {
 
         <section className="lp-section bg-luxury-charcoal text-white">
           <div className="lp-container text-center">
-            <h2 className="text-white">Collection of Fine Homes</h2>
+            <h2 className="text-white">
+              Collection of Fine Homes for Sale
+            </h2>
             <p className="mt-3 font-sans text-[11px] uppercase tracking-luxury text-white/60">
               Search Summerlin, Henderson, and Master-Planned Streets
             </p>

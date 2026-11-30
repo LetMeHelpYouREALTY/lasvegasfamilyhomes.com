@@ -49,7 +49,7 @@ export default function RootLayout({
     <html lang="en" className={`${tenorSans.variable} ${montserrat.variable}`}>
       <head>
         <BotIdClient protect={BOTID_PROTECTED_ROUTES} />
-        {/* RealScout: idle + HEAD-gated (CDN path currently 404s — see RealScoutScript) */}
+        {/* RealScout UMD loads once via RealScoutScript (afterInteractive, type=module) */}
         {/* Calendly + WidgetBe deferred past LCP */}
         <Script
           src="https://assets.calendly.com/assets/external/widget.js"
