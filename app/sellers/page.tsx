@@ -36,15 +36,51 @@ export const metadata: Metadata = {
 
 const sellerSchema = {
   "@context": "https://schema.org",
-  "@type": "Service",
-  name: "Home Selling Services Las Vegas",
-  provider: {
-    "@type": "RealEstateAgent",
-    name: "Dr. Jan Duffy - Berkshire Hathaway HomeServices Nevada Properties",
-    telephone: "+17025001955",
-  },
-  areaServed: "Las Vegas, Henderson, Summerlin, Clark County NV",
-  serviceType: "Seller Representation",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://www.lasvegasfamilyhomes.com/sellers#service",
+      name: "Home Selling Services Las Vegas",
+      provider: {
+        "@type": "RealEstateAgent",
+        "@id": "https://www.lasvegasfamilyhomes.com#organization",
+        name: "Dr. Jan Duffy - Berkshire Hathaway HomeServices Nevada Properties",
+        telephone: "+17025001955",
+      },
+      areaServed: "Las Vegas, Henderson, Summerlin, Clark County NV",
+      serviceType: "Seller Representation",
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.lasvegasfamilyhomes.com/sellers#faq",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "How long does it take to sell a Las Vegas home?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Well-priced homes in the Las Vegas Valley often go under contract in about 28–35 days. Luxury and unique homes can take longer. Pricing strategy is the main lever.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What is my Las Vegas home worth?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Value depends on location, condition, size, and recent comps. Dr. Jan Duffy provides a free valuation using current MLS data. Call (702) 500-1955.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How does Berkshire Hathaway market my listing?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Professional photography, MLS syndication to 100+ sites, BHHS network exposure, and targeted digital promotion — coordinated by Dr. Jan Duffy at BHHS Nevada Properties.",
+          },
+        },
+      ],
+    },
+  ],
 };
 
 const sellingBenefits = [
@@ -140,11 +176,14 @@ export default function SellersPage() {
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-6">
               Sell Your Las Vegas Home for Top Dollar
             </h1>
-            <p className="text-xl text-slate-600 mb-8">
+            <p className="text-xl text-slate-600 mb-4">
+              Well-priced Las Vegas homes often go under contract in about 28–35 days.
+              Start with a free valuation from Dr. Jan Duffy at (702) 500-1955.
+            </p>
+            <p className="text-lg text-slate-600 mb-8">
               When you list with <strong>Berkshire Hathaway HomeServices</strong>, you get
-              world-class marketing, expert pricing, and a name that buyers trust. Dr. Jan Duffy 
-              has been serving Las Vegas since 2008—helping sellers achieve top-dollar results 
-              with proven marketing strategies and skilled negotiation.
+              world-class marketing, expert pricing, and a name buyers recognize — plus MLS
+              syndication and negotiation through closing.
             </p>
             <div className="flex flex-wrap justify-center gap-4 text-sm text-slate-500">
               <span className="flex items-center"><CheckCircle className="h-4 w-4 text-green-500 mr-1" /> Free Home Valuation</span>

@@ -46,14 +46,22 @@ export default async function BlogPostPage(props: PageProps) {
   if (!post) notFound();
   const paragraphs = bodies[post.slug] ?? [post.excerpt];
 
+  const pageUrl = `https://www.lasvegasfamilyhomes.com/blog/${post.slug}`;
   const articleLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": `${pageUrl}#article`,
     headline: post.title,
     datePublished: post.date,
-    author: { "@type": "Person", name: agentInfo.name },
+    dateModified: post.date,
+    author: {
+      "@type": "Person",
+      "@id": "https://www.lasvegasfamilyhomes.com#person",
+      name: agentInfo.name,
+    },
     publisher: {
       "@type": "Organization",
+      "@id": "https://www.lasvegasfamilyhomes.com#organization",
       name: agentInfo.brokerage,
       address: {
         "@type": "PostalAddress",
@@ -63,8 +71,15 @@ export default async function BlogPostPage(props: PageProps) {
         postalCode: officeInfo.address.zip,
       },
     },
-    image: post.image,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": pageUrl,
+    },
+    image: post.image.startsWith("http")
+      ? post.image
+      : `https://www.lasvegasfamilyhomes.com${post.image}`,
     description: post.excerpt,
+    inLanguage: "en-US",
   };
 
   return (
@@ -90,7 +105,11 @@ export default async function BlogPostPage(props: PageProps) {
         <OfficeListingsUnderHero />
         <div className="lp-section bg-white">
           <div className="lp-container max-w-2xl space-y-5 text-sm leading-7 text-luxury-muted">
-            {paragraphs.map((p) => (
+            <h2 className="text-xl text-luxury-charcoal">
+              Quick answer
+            </h2>
+            <p className="text-base text-luxury-charcoal">{paragraphs[0]}</p>
+            {paragraphs.slice(1).map((p) => (
               <p key={p.slice(0, 24)}>{p}</p>
             ))}
             <p className="pt-6 text-xs uppercase tracking-luxury">

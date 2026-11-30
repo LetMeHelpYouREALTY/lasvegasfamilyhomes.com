@@ -33,8 +33,8 @@ export default function robots(): MetadataRoute.Robots {
       // Most-specific UA group wins and does NOT merge with * — keep /api/ blocked.
       ...AI_CRAWLERS.map((userAgent) => ({
         userAgent,
-        allow: "/" as const,
-        disallow: ["/api/"] as const,
+        allow: "/",
+        disallow: ["/api/"],
       })),
     ],
     sitemap: "https://www.lasvegasfamilyhomes.com/sitemap.xml",

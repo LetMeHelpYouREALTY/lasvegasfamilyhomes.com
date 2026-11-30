@@ -1,0 +1,60 @@
+name: AEO Self-Improvement Audit
+
+# Closed-loop check: research → verify with curl → fail on drift.
+# Runs after production deploys (push to main) and weekly.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Mondays 16:00 UTC ≈ 8:00 AM America/Los_Angeles
+    - cron: "0 16 * * 1"
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "Site origin to audit"
+        required: false
+        default: "https://www.lasvegasfamilyhomes.com"
+      min_score:
+        description: "Minimum passing score out of 9"
+        required: false
+        default: "7"
+
+permissions:
+  contents: read
+
+jobs:
+  aeo-audit:
+    name: AEO rubric (9 criteria)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run AEO loop against live site
+        env:
+          BASE_URL: ${{ inputs.base_url || 'https://www.lasvegasfamilyhomes.com' }}
+          MIN_SCORE: ${{ inputs.min_score || '7' }}
+        run: |
+          chmod +x scripts/aeo-audit.sh scripts/aeo-loop.sh
+          # After a main push, production may lag Vercel by a few minutes.
+          if [ "${{ github.event_name }}" = "push" ]; then
+            echo "Waiting 90s for production deploy to settle..."
+            sleep 90
+          fi
+          ./scripts/aeo-loop.sh
+
+      - name: Upload score artifact for next agent turn
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aeo-score
+          path: docs/aeo-score.json
+          if-no-files-found: ignore
+
+      - name: On failure — print GSC prep reminders
+        if: failure()
+        run: |
+          echo "::error::AEO score below threshold. Read docs/aeo-score.json nextGoal and docs/AEO_SELF_IMPROVEMENT_LOOP.md."
+          echo "GSC next steps: resubmit sitemap.xml, validate robots.txt, URL Inspection on / and /llms.txt"
+          if [ -f docs/aeo-score.json ]; then cat docs/aeo-score.json; fi

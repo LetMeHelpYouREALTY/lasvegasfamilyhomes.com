@@ -87,7 +87,7 @@ export function generateRealEstateAgentSchema() {
     "@id": `${BASE_URL}#organization`,
     name: "Dr. Jan Duffy - Berkshire Hathaway HomeServices Nevada Properties",
     alternateName: [
-      "HeyBerkshire",
+      "Las Vegas Family Homes",
       "BHHS Nevada Properties",
       "Berkshire Hathaway HomeServices",
     ],

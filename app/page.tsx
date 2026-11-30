@@ -91,6 +91,10 @@ export default function Home() {
             <h2 className="hero-lede mt-6 text-white/85">
               3–5 Bedroom Houses with Yards Across the Valley
             </h2>
+            <p className="mx-auto mt-4 max-w-2xl font-sans text-sm leading-6 text-white/80 md:text-base">
+              Search live MLS listings with Dr. Jan Duffy, Berkshire Hathaway
+              HomeServices Nevada Properties. Call (702) 500-1955.
+            </p>
             <h3 className="hero-lede mt-3 !text-sm text-white/75 md:!text-base">
               Search Summerlin, Henderson, and Master-Planned Streets
             </h3>

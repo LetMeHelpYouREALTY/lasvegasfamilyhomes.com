@@ -37,15 +37,51 @@ export const metadata: Metadata = {
 
 const buyerSchema = {
   "@context": "https://schema.org",
-  "@type": "Service",
-  name: "Home Buying Services Las Vegas",
-  provider: {
-    "@type": "RealEstateAgent",
-    name: "Dr. Jan Duffy - Berkshire Hathaway HomeServices Nevada Properties",
-    telephone: "+17025001955",
-  },
-  areaServed: "Las Vegas, Henderson, Summerlin, Clark County NV",
-  serviceType: "Buyer Representation",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://www.lasvegasfamilyhomes.com/buyers#service",
+      name: "Home Buying Services Las Vegas",
+      provider: {
+        "@type": "RealEstateAgent",
+        "@id": "https://www.lasvegasfamilyhomes.com#organization",
+        name: "Dr. Jan Duffy - Berkshire Hathaway HomeServices Nevada Properties",
+        telephone: "+17025001955",
+      },
+      areaServed: "Las Vegas, Henderson, Summerlin, Clark County NV",
+      serviceType: "Buyer Representation",
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.lasvegasfamilyhomes.com/buyers#faq",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "Does a Las Vegas buyer’s agent cost me anything?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "In most Las Vegas purchases, the seller pays the listing-side commission structure. Dr. Jan Duffy represents you as the buyer at no extra listing-side cost to you. Confirm current compensation terms on each offer.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How long does buying a home in Las Vegas take?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Typically 30–45 days from accepted offer to closing. Cash purchases can close in 7–14 days depending on title and inspection windows.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Do I need a pre-approval before touring?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes. A current pre-approval letter shows sellers you can close and sets a clear budget. Call (702) 500-1955 for trusted local lender introductions.",
+          },
+        },
+      ],
+    },
+  ],
 };
 
 const buyingSteps = [
@@ -108,10 +144,15 @@ export default function BuyersPage() {
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-6">
               Buy Your Las Vegas Home with Confidence
             </h1>
-            <p className="text-xl text-slate-600 mb-8">
-              When you work with a <strong>Berkshire Hathaway HomeServices</strong> buyer's agent,
-              you're backed by the most trusted name in real estate—and it costs you nothing.
-              The seller pays the commission, but the representation is yours.
+            <p className="text-xl text-slate-600 mb-4">
+              Buyer representation with Dr. Jan Duffy typically costs you nothing at the
+              listing-side table — the seller’s commission structure usually covers it.
+              Confirm terms on each offer.
+            </p>
+            <p className="text-lg text-slate-600 mb-8">
+              When you work with a <strong>Berkshire Hathaway HomeServices</strong> buyer&apos;s
+              agent, you get full MLS access, negotiation, and closing coordination across Las
+              Vegas, Henderson, and Summerlin.
             </p>
             <div className="flex flex-wrap justify-center gap-4 text-sm text-slate-500">
               <span className="flex items-center"><CheckCircle className="h-4 w-4 text-green-500 mr-1" /> Free Buyer Representation</span>

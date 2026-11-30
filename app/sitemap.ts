@@ -1,5 +1,14 @@
 import { MetadataRoute } from "next";
 import { generateSitemapHomeSearchUrls } from "@/lib/home-search";
+import { blogPosts } from "@/lib/luxury";
+
+/** Stable lastmod stamps by content class — never stamp every URL with "now". */
+const LASTMOD = {
+  core: new Date("2026-11-30"),
+  service: new Date("2026-11-15"),
+  neighborhood: new Date("2026-11-20"),
+  homeSearch: new Date("2026-11-28"),
+} as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.lasvegasfamilyhomes.com";
@@ -339,23 +348,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const blogPages = [
-    {
-      url: `${baseUrl}/blog/summer-entertaining-ideas-for-your-summerlin-home`,
-      priority: 0.6,
-      changeFrequency: "monthly" as const,
-    },
-    {
-      url: `${baseUrl}/blog/the-best-cafes-and-coffee-spots-in-summerlin`,
-      priority: 0.6,
-      changeFrequency: "monthly" as const,
-    },
-    {
-      url: `${baseUrl}/blog/why-the-ridges-most-expensive-listings-rarely-linger`,
-      priority: 0.6,
-      changeFrequency: "monthly" as const,
-    },
-  ];
+  const blogPages = blogPosts.map((post) => ({
+    url: `${baseUrl}/blog/${post.slug}`,
+    priority: 0.6,
+    changeFrequency: "monthly" as const,
+    lastModified: new Date(post.date),
+  }));
 
   // Curated listing SEO URLs only — exclude thin zip×type facets that
   // flooded GSC with "Discovered - currently not indexed" (Nov 2026 export).
@@ -363,24 +361,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}${path}`,
     priority: 0.7,
     changeFrequency: "daily" as const,
+    lastModified: LASTMOD.homeSearch,
   }));
 
-  const allPages = [
-    ...corePages,
-    ...servicePages,
-    ...buyerPersonaPages,
-    ...sellerPersonaPages,
-    ...fiftyPlusCommunityPages,
-    ...neighborhoodPages,
+  const stamp = (
+    pages: {
+      url: string;
+      priority: number;
+      changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+    }[],
+    lastModified: Date,
+  ) => pages.map((page) => ({ ...page, lastModified }));
+
+  return [
+    ...stamp(corePages, LASTMOD.core),
+    ...stamp(servicePages, LASTMOD.service),
+    ...stamp(buyerPersonaPages, LASTMOD.service),
+    ...stamp(sellerPersonaPages, LASTMOD.service),
+    ...stamp(fiftyPlusCommunityPages, LASTMOD.service),
+    ...stamp(neighborhoodPages, LASTMOD.neighborhood),
     ...blogPages,
     ...homeSearchPages,
   ];
-
-  // Omit uniform lastModified — stamping every URL with "now" is ignored by
-  // Google and flagged as frozen/uniform lastmod in AEO audits.
-  return allPages.map((page) => ({
-    url: page.url,
-    changeFrequency: page.changeFrequency,
-    priority: page.priority,
-  }));
 }

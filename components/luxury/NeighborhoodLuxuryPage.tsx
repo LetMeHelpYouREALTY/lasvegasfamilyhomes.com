@@ -5,7 +5,7 @@ import LuxuryShell from "@/components/luxury/LuxuryShell";
 import PageHero from "@/components/luxury/PageHero";
 import { REALSCOUT_AGENT_ID } from "@/lib/home-search";
 import { MlsDisclaimer } from "@/components/luxury/NapBlock";
-import { agentInfo, marketStats } from "@/lib/site-config";
+import { agentInfo, marketStats, siteConfig } from "@/lib/site-config";
 
 export type NeighborhoodLuxuryContent = {
   slug: string;
@@ -218,8 +218,56 @@ export default function NeighborhoodLuxuryPage({
   neighborhood: NeighborhoodLuxuryContent;
 }) {
   const n = neighborhood;
+  const pageUrl = `${siteConfig.url}/neighborhoods/${n.slug}`;
+  const placeLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Place",
+        "@id": `${pageUrl}#place`,
+        name: `${n.name}, Las Vegas`,
+        description: n.subtitle,
+        url: pageUrl,
+        containedInPlace: {
+          "@type": "City",
+          name: "Las Vegas",
+        },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${pageUrl}#faq`,
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: `What is the median home price in ${n.name}?`,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: `Site data shows a median around ${n.median} for ${n.name}. Confirm the latest comps with Dr. Jan Duffy at ${agentInfo.phone} before you write an offer.`,
+            },
+          },
+          {
+            "@type": "Question",
+            name: `How do I search homes for sale in ${n.name}?`,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: `Use the live MLS search on this page or visit ${siteConfig.url}${n.searchHref}. Listings update through RealScout / GLVAR.`,
+            },
+          },
+          {
+            "@type": "Question",
+            name: `What is the typical commute from ${n.name}?`,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: n.commute,
+            },
+          },
+        ],
+      },
+    ],
+  };
+
   return (
-    <LuxuryShell>
+    <LuxuryShell jsonLd={placeLd}>
       <PageHero title={n.h1} subtitle={n.subtitle} image={n.heroImage} />
       <section className="lp-section bg-white">
         <div className="lp-container grid items-center gap-10 md:grid-cols-2 md:gap-16">
@@ -237,10 +285,39 @@ export default function NeighborhoodLuxuryPage({
               Median {n.median} · verify before you offer
             </p>
             <h2 className="mt-3">{n.h2}</h2>
+            <p className="mt-3 text-base leading-7 text-luxury-charcoal">
+              {n.name} family homes for sale typically trade near a {n.median}{" "}
+              median in current site data — confirm live MLS comps before you
+              offer.
+            </p>
             <p className="mt-5 text-sm leading-7 text-luxury-muted">{n.body}</p>
             <Link href={n.searchHref} className="lp-btn lp-btn-dark mt-8">
               Search {n.name} Listings
             </Link>
+          </div>
+        </div>
+      </section>
+      <section className="lp-section bg-white border-t border-black/5">
+        <div className="lp-container max-w-3xl space-y-6">
+          <h2 className="text-center">
+            {n.name} homes — quick answers
+          </h2>
+          <div>
+            <h3 className="text-lg">What is the median price in {n.name}?</h3>
+            <p className="mt-2 text-sm leading-7 text-luxury-muted">
+              Site data shows about {n.median}. Call {agentInfo.phone} for a
+              street-level comp set before you price an offer.
+            </p>
+          </div>
+          <div>
+            <h3 className="text-lg">How long is the commute from {n.name}?</h3>
+            <p className="mt-2 text-sm leading-7 text-luxury-muted">{n.commute}</p>
+          </div>
+          <div>
+            <h3 className="text-lg">Which campuses show up on listings?</h3>
+            <p className="mt-2 text-sm leading-7 text-luxury-muted">
+              {n.schoolNote}
+            </p>
           </div>
         </div>
       </section>

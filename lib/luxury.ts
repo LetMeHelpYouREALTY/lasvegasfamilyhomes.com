@@ -289,46 +289,103 @@ function businessName() {
   return `${agentInfo.name} — ${agentInfo.brokerage}`;
 }
 
+/**
+ * Sitewide entity graph for SEO/AEO/GEO.
+ * Stable @id anchors: #organization #person #agent #website
+ * Intentionally omits AggregateRating on LocalBusiness — Google disallows
+ * self-serving review markup for entities that control their own reviews.
+ */
 export const localBusinessJsonLd = {
   "@context": "https://schema.org",
-  "@type": "RealEstateAgent",
-  name: nap.name,
-  url: siteConfig.url,
-  telephone: agentInfo.phoneE164,
-  email: agentInfo.email,
-  image: `${siteConfig.url}/opengraph-image`,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: officeInfo.address.street,
-    addressLocality: officeInfo.address.city,
-    addressRegion: officeInfo.address.state,
-    postalCode: officeInfo.address.zip,
-    addressCountry: "US",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: officeInfo.coordinates.lat,
-    longitude: officeInfo.coordinates.lng,
-  },
-  openingHoursSpecification: [
+  "@graph": [
     {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      opens: "09:00",
-      closes: "18:00",
+      "@type": "WebSite",
+      "@id": `${siteConfig.url}#website`,
+      url: siteConfig.url,
+      name: siteConfig.name,
+      description: siteConfig.description,
+      publisher: { "@id": `${siteConfig.url}#organization` },
+      inLanguage: "en-US",
     },
     {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: "Saturday",
-      opens: "10:00",
-      closes: "16:00",
+      "@type": "RealEstateAgent",
+      "@id": `${siteConfig.url}#organization`,
+      name: nap.name,
+      alternateName: [
+        siteConfig.name,
+        "Las Vegas Family Homes",
+        "BHHS Nevada Properties",
+      ],
+      url: siteConfig.url,
+      telephone: agentInfo.phoneE164,
+      email: agentInfo.email,
+      image: `${siteConfig.url}/images/dr-jan-duffy.jpg`,
+      logo: `${siteConfig.url}/images/dr-jan-duffy.jpg`,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: officeInfo.address.street,
+        addressLocality: officeInfo.address.city,
+        addressRegion: officeInfo.address.state,
+        postalCode: officeInfo.address.zip,
+        addressCountry: "US",
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: officeInfo.coordinates.lat,
+        longitude: officeInfo.coordinates.lng,
+      },
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          opens: "09:00",
+          closes: "18:00",
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: "Saturday",
+          opens: "10:00",
+          closes: "16:00",
+        },
+      ],
+      priceRange: "$$$",
+      areaServed: [
+        "Las Vegas, NV",
+        "Henderson, NV",
+        "Summerlin, NV",
+        "North Las Vegas, NV",
+      ],
+      employee: { "@id": `${siteConfig.url}#person` },
+      brand: { "@id": `${siteConfig.url}#organization` },
     },
-  ],
-  priceRange: "$$$",
-  areaServed: [
-    "Las Vegas, NV",
-    "Henderson, NV",
-    "Summerlin, NV",
-    "North Las Vegas, NV",
+    {
+      "@type": "Person",
+      "@id": `${siteConfig.url}#person`,
+      name: agentInfo.name,
+      jobTitle: agentInfo.title,
+      telephone: agentInfo.phoneE164,
+      email: agentInfo.email,
+      url: `${siteConfig.url}/about`,
+      image: `${siteConfig.url}/images/dr-jan-duffy.jpg`,
+      worksFor: { "@id": `${siteConfig.url}#organization` },
+      hasCredential: {
+        "@type": "EducationalOccupationalCredential",
+        credentialCategory: "Real Estate License",
+        identifier: agentInfo.license,
+        recognizedBy: {
+          "@type": "Organization",
+          name: "Nevada Real Estate Division",
+        },
+      },
+    },
+    {
+      "@type": "RealEstateAgent",
+      "@id": `${siteConfig.url}#agent`,
+      name: `${agentInfo.name}, ${agentInfo.title}`,
+      url: `${siteConfig.url}/about`,
+      telephone: agentInfo.phoneE164,
+      parentOrganization: { "@id": `${siteConfig.url}#organization` },
+      mainEntityOfPage: { "@id": `${siteConfig.url}#person` },
+    },
   ],
 };
