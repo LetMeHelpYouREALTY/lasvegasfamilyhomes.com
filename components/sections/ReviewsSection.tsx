@@ -111,6 +111,18 @@ export default function ReviewsSection({
               itemScope
               itemType="https://schema.org/Review"
             >
+              {/* Required for Review rich results — GSC "Missing field itemReviewed" */}
+              <div
+                itemProp="itemReviewed"
+                itemScope
+                itemType="https://schema.org/RealEstateAgent"
+                className="sr-only"
+              >
+                <meta
+                  itemProp="name"
+                  content="Dr. Jan Duffy - Berkshire Hathaway HomeServices Nevada Properties"
+                />
+              </div>
               <div className="flex items-center mb-4">
                 <div className="relative w-16 h-16 rounded-full overflow-hidden mr-4 flex-shrink-0">
                   {review.image ? (

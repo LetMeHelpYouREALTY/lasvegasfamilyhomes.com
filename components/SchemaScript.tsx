@@ -107,6 +107,7 @@ export function FAQSchema({
  */
 export function ReviewSchema({
   reviews,
+  aggregateRating,
 }: {
   reviews?: Array<{
     author: string;
@@ -119,16 +120,38 @@ export function ReviewSchema({
     reviewCount: number;
   };
 }) {
+  const agentName =
+    "Dr. Jan Duffy - Berkshire Hathaway HomeServices Nevada Properties";
+  const agentId = `${siteConfig.url}#organization`;
+  const itemReviewed = {
+    "@type": "RealEstateAgent",
+    "@id": agentId,
+    name: agentName,
+  };
+
   const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "RealEstateAgent",
-    "@id": `${siteConfig.url}#organization`,
-    name: "Dr. Jan Duffy - Berkshire Hathaway HomeServices Nevada Properties",
+    "@id": agentId,
+    name: agentName,
   };
 
+  if (aggregateRating) {
+    schema.aggregateRating = {
+      "@type": "AggregateRating",
+      ratingValue: aggregateRating.ratingValue.toString(),
+      reviewCount: aggregateRating.reviewCount.toString(),
+      bestRating: "5",
+      worstRating: "1",
+    };
+  }
+
   if (reviews && reviews.length > 0) {
+    // itemReviewed is required for standalone Review rich results (GSC
+    // "Missing field itemReviewed" — cleared Oct 2026; keep it on).
     schema.review = reviews.map((review) => ({
       "@type": "Review",
+      itemReviewed,
       author: {
         "@type": "Person",
         name: review.author,

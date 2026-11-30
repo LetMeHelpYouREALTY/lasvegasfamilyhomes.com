@@ -51,11 +51,12 @@ export default function RootLayout({
           src="https://em.realscout.com/widgets/realscout-web-components.js"
           strategy="afterInteractive"
         />
+        {/* Calendly + WidgetBe are not needed for first paint — defer past LCP */}
         <Script
           src="https://assets.calendly.com/assets/external/widget.js"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
-        <Script id="widget-tracker" strategy="afterInteractive">{`
+        <Script id="widget-tracker" strategy="lazyOnload">{`
           (function(w,i,d,g,e,t){w["WidgetTrackerObject"]=g;(w[g]=w[g]||function()
           {(w[g].q=w[g].q||[]).push(arguments);}),(w[g].ds=1*new Date());(e="script"),
           (t=d.createElement(e)),(e=d.getElementsByTagName(e)[0]);t.async=1;t.src=i;

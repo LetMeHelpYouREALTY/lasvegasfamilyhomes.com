@@ -75,10 +75,15 @@ export default function Home() {
       />
       <Navbar />
       <main>
-        <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-luxury-charcoal text-white">
-          <div
-            className="absolute inset-0 bg-cover bg-center"
-            style={{ backgroundImage: "url('/images/hero/family-homes.jpg')" }}
+        <section className="relative flex min-h-[85vh] items-center justify-center overflow-hidden bg-luxury-charcoal text-white">
+          <Image
+            src="/images/hero/family-homes.jpg"
+            alt="Las Vegas family home exterior with mountain backdrop at golden hour"
+            fill
+            priority
+            fetchPriority="high"
+            sizes="100vw"
+            className="object-cover"
           />
           <div className="absolute inset-0 bg-black/40" />
           <div className="relative z-10 mx-auto max-w-4xl px-6 pt-20 text-center">
@@ -109,7 +114,16 @@ export default function Home() {
                 Search MLS
               </Link>
             </div>
-            <div className="realscout-wrapper mt-12">
+          </div>
+        </section>
+
+        {/* RealScout below first paint — keeps H1 LCP free of widget JS (PSI mobile LCP was 4.2s) */}
+        <section className="lp-section bg-white py-10 md:py-14">
+          <div className="lp-container max-w-3xl">
+            <h2 className="mb-6 text-center text-2xl md:text-3xl">
+              Search Las Vegas Family Homes
+            </h2>
+            <div className="realscout-wrapper">
               <div
                 dangerouslySetInnerHTML={{
                   __html: `<realscout-simple-search agent-encoded-id="${REALSCOUT_AGENT_ID}"></realscout-simple-search>`,

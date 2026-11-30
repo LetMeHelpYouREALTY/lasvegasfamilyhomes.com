@@ -296,13 +296,23 @@ export function generateAggregateRatingSchema(
  * Generate Review schema for individual testimonials
  */
 export function generateReviewSchema(reviews: ReviewItem[]) {
+  const agentId = `${BASE_URL}#organization`;
+  const agentName =
+    "Dr. Jan Duffy - Berkshire Hathaway HomeServices Nevada Properties";
+  const itemReviewed = {
+    "@type": "RealEstateAgent",
+    "@id": agentId,
+    name: agentName,
+  };
+
   return {
     "@context": "https://schema.org",
     "@type": "RealEstateAgent",
-    "@id": `${BASE_URL}#organization`,
-    name: "Dr. Jan Duffy - Berkshire Hathaway HomeServices Nevada Properties",
+    "@id": agentId,
+    name: agentName,
     review: reviews.map((review) => ({
       "@type": "Review",
+      itemReviewed,
       author: {
         "@type": "Person",
         name: review.author,
