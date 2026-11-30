@@ -46,6 +46,11 @@ else:
         "/goal AEO maintain 9/9 on lasvegasfamilyhomes.com — "
         "re-audit after GSC/PageSpeed exports"
     )
+# Pre-merge production audits often fail — code is on the PR, not live yet.
+prod = "lasvegasfamilyhomes.com" in base_url
+phase = "live_pass" if int(audit_exit) == 0 else (
+    "awaiting_deploy" if prod and failures else "needs_fix"
+)
 payload = {
     "site": "lasvegasfamilyhomes.com",
     "baseUrl": base_url,
@@ -54,15 +59,22 @@ payload = {
     "total": total,
     "minScore": int(min_score),
     "passed": int(audit_exit) == 0,
+    "phase": phase,
     "nextCriterion": next_criterion,
     "nextGoal": next_goal,
     "failures": failures,
-    "kickoff": "Read docs/AEO_SELF_IMPROVEMENT_LOOP.md then run the nextGoal prompt.",
+    "kickoff": (
+        "After PR #38 merges and production deploys: "
+        "pnpm aeo:loop → execute nextGoal → re-audit until SCORE 9/9. "
+        "Read docs/AEO_SELF_IMPROVEMENT_LOOP.md."
+    ),
     "gscPrep": "docs/GSC_AEO_PREP.md",
+    "pr": "https://github.com/LetMeHelpYouREALTY/lasvegasfamilyhomes.com/pull/38",
 }
 open(score_file, "w", encoding="utf-8").write(json.dumps(payload, indent=2) + "\n")
 print()
 print(f"Wrote {score_file}")
+print(f"PHASE {phase}")
 print(f"NEXT  {next_goal}")
 print()
 print("Loop ready: paste nextGoal into a fresh agent turn, or run:")

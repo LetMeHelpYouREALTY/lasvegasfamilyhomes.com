@@ -24,13 +24,17 @@ BASE_URL=https://<preview>.vercel.app pnpm aeo:loop
 
 ## Kickoff prompt (paste into a fresh agent turn)
 
+Use this **after PR #38 is merged** and production has redeployed (or against a preview with `BASE_URL=`):
+
 ```
-/goal AEO criterion from docs/aeo-score.json nextGoal on lasvegasfamilyhomes.com
-Research with Parallel Search before you act. Each pass: propose 2–3 options,
-pick the best, execute reversible edits, verify with pnpm aeo:audit,
-update docs/aeo-score.json via pnpm aeo:loop. Stop before irreversible actions.
-/loop 30m re-check AEO baseline; fix drift; commit and push; update PR.
+Read docs/aeo-score.json and docs/AEO_SELF_IMPROVEMENT_LOOP.md.
+Run pnpm aeo:loop. Execute nextGoal. Verify with pnpm aeo:audit.
+Commit, push, update PR. Max 10 passes.
+/loop 30m re-check AEO baseline; fix remaining failures; pnpm aeo:loop; commit push.
+Stop at SCORE 9/9 or after 10 passes — then run docs/GSC_AEO_PREP.md.
 ```
+
+If production still shows pre-merge score (~3/9), wait for deploy, then re-run `pnpm aeo:loop` before coding.
 
 ## Rubric (9)
 

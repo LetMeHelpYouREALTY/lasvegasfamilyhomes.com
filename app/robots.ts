@@ -22,19 +22,22 @@ const AI_CRAWLERS = [
   "Bytespider",
 ] as const;
 
+/** Mutable path list — Next MetadataRoute.Robots rejects readonly tuples. */
+const DISALLOW_API: string[] = ["/api/"];
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/"],
+        disallow: DISALLOW_API,
       },
       // Most-specific UA group wins and does NOT merge with * — keep /api/ blocked.
       ...AI_CRAWLERS.map((userAgent) => ({
         userAgent,
         allow: "/",
-        disallow: ["/api/"],
+        disallow: DISALLOW_API,
       })),
     ],
     sitemap: "https://www.lasvegasfamilyhomes.com/sitemap.xml",

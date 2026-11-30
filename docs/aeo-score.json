@@ -1,11 +1,12 @@
 {
   "site": "lasvegasfamilyhomes.com",
   "baseUrl": "https://www.lasvegasfamilyhomes.com",
-  "checkedAt": "2026-11-30T09:15Z",
+  "checkedAt": "2026-11-30T09:17Z",
   "score": 3,
   "total": 9,
   "minScore": 7,
   "passed": false,
+  "phase": "awaiting_deploy",
   "nextCriterion": "1 JSON-LD + entity @id \u2014 missing ld+json or #organization/#person/#website/#agent",
   "nextGoal": "/goal AEO: fix \u2192 1 JSON-LD + entity @id \u2014 missing ld+json or #organization/#person/#website/#agent on lasvegasfamilyhomes.com (BASE_URL=https://www.lasvegasfamilyhomes.com)",
   "failures": [
@@ -16,6 +17,7 @@
     "6 Entity @id anchors \u2014 missing one of #organization #person #website",
     "8 Sitemap lastmod / inventory \u2014 urls=376 thin_zip_type=1"
   ],
-  "kickoff": "Read docs/AEO_SELF_IMPROVEMENT_LOOP.md then run the nextGoal prompt.",
-  "gscPrep": "docs/GSC_AEO_PREP.md"
+  "kickoff": "After PR #38 merges and production deploys: pnpm aeo:loop \u2192 execute nextGoal \u2192 re-audit until SCORE 9/9. Read docs/AEO_SELF_IMPROVEMENT_LOOP.md.",
+  "gscPrep": "docs/GSC_AEO_PREP.md",
+  "pr": "https://github.com/LetMeHelpYouREALTY/lasvegasfamilyhomes.com/pull/38"
 }
