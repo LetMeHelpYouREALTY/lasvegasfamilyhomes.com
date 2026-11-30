@@ -25,7 +25,12 @@ export default function NapBlock() {
               </li>
               <li className="flex gap-3">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                <a href={nap.tel}>{nap.phone}</a>
+                <a
+                  href={nap.tel}
+                  className="inline-flex min-h-11 items-center"
+                >
+                  {nap.phone}
+                </a>
               </li>
               <li className="flex gap-3">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />

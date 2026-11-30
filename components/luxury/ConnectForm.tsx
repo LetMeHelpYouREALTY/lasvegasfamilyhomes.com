@@ -116,52 +116,85 @@ export default function ConnectForm({
         aria-hidden="true"
       />
       <div className="grid gap-6 md:grid-cols-2">
-        <input
-          name="name"
-          required
-          placeholder="Full Name"
-          className={cn("lp-input", dark && "lp-input-on-dark")}
-        />
-        <input
-          name="email"
-          type="email"
-          required
-          placeholder="Email"
-          className={cn("lp-input", dark && "lp-input-on-dark")}
-        />
-        <input
-          name="phone"
-          type="tel"
-          required
-          placeholder="Phone"
-          className={cn("lp-input", dark && "lp-input-on-dark")}
-        />
-        <select
-          name="interest"
-          required
-          defaultValue=""
-          className={cn(
-            "lp-input appearance-none bg-transparent",
-            dark && "lp-input-on-dark",
-          )}
-        >
-          <option value="" disabled>
+        <div>
+          <label htmlFor="connect-name" className="sr-only">
+            Full Name
+          </label>
+          <input
+            id="connect-name"
+            name="name"
+            required
+            placeholder="Full Name"
+            autoComplete="name"
+            className={cn("lp-input", dark && "lp-input-on-dark")}
+          />
+        </div>
+        <div>
+          <label htmlFor="connect-email" className="sr-only">
+            Email
+          </label>
+          <input
+            id="connect-email"
+            name="email"
+            type="email"
+            required
+            placeholder="Email"
+            autoComplete="email"
+            className={cn("lp-input", dark && "lp-input-on-dark")}
+          />
+        </div>
+        <div>
+          <label htmlFor="connect-phone" className="sr-only">
+            Phone
+          </label>
+          <input
+            id="connect-phone"
+            name="phone"
+            type="tel"
+            required
+            placeholder="Phone"
+            autoComplete="tel"
+            className={cn("lp-input", dark && "lp-input-on-dark")}
+          />
+        </div>
+        <div>
+          <label htmlFor="connect-interest" className="sr-only">
             What are you interested in?
-          </option>
-          {interestOptions.map((opt) => (
-            <option key={opt} value={opt} className="text-luxury-ink">
-              {opt}
+          </label>
+          <select
+            id="connect-interest"
+            name="interest"
+            required
+            defaultValue=""
+            className={cn(
+              "lp-input appearance-none bg-transparent",
+              dark && "lp-input-on-dark",
+            )}
+          >
+            <option value="" disabled>
+              What are you interested in?
             </option>
-          ))}
-        </select>
+            {interestOptions.map((opt) => (
+              <option key={opt} value={opt} className="text-luxury-ink">
+                {opt}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
-      <textarea
-        name="message"
-        required
-        rows={4}
-        placeholder="Message"
-        className={cn("lp-input resize-none", dark && "lp-input-on-dark")}
-      />
+      <div>
+        <label htmlFor="connect-message" className="sr-only">
+          Message
+        </label>
+        <textarea
+          id="connect-message"
+          name="message"
+          required
+          rows={4}
+          placeholder="Message"
+          className={cn("lp-input resize-none", dark && "lp-input-on-dark")}
+        />
+      </div>
       <label
         className={cn(
           "flex items-start gap-3 text-left text-xs leading-relaxed",

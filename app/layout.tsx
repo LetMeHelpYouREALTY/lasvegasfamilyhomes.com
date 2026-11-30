@@ -8,6 +8,8 @@ import { BOTID_PROTECTED_ROUTES } from "@/lib/botid-protect";
 import { buildMetadata } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/react";
 import Script from "next/script";
+import RealScoutScript from "@/components/realscout/RealScoutScript";
+import WidgetBeA11yFix from "@/components/a11y/WidgetBeA11yFix";
 
 const tenorSans = Tenor_Sans({
   subsets: ["latin"],
@@ -47,11 +49,8 @@ export default function RootLayout({
     <html lang="en" className={`${tenorSans.variable} ${montserrat.variable}`}>
       <head>
         <BotIdClient protect={BOTID_PROTECTED_ROUTES} />
-        <Script
-          src="https://em.realscout.com/widgets/realscout-web-components.js"
-          strategy="afterInteractive"
-        />
-        {/* Calendly + WidgetBe are not needed for first paint — defer past LCP */}
+        {/* RealScout: idle + HEAD-gated (CDN path currently 404s — see RealScoutScript) */}
+        {/* Calendly + WidgetBe deferred past LCP */}
         <Script
           src="https://assets.calendly.com/assets/external/widget.js"
           strategy="lazyOnload"
@@ -68,6 +67,8 @@ export default function RootLayout({
       </head>
       <body className="font-sans">
         {children}
+        <RealScoutScript />
+        <WidgetBeA11yFix />
         <Analytics />
       </body>
     </html>

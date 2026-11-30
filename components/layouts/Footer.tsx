@@ -77,11 +77,19 @@ export default function Footer() {
             {officeInfo.address.city}, {officeInfo.address.state}{" "}
             {officeInfo.address.zip}
             <br />
-            <a href={agentInfo.phoneTel} className="mt-3 inline-block">
+            <a
+              href={agentInfo.phoneTel}
+              className="mt-3 inline-flex min-h-11 items-center py-2"
+            >
               {agentInfo.phone}
             </a>
             <br />
-            <a href={`mailto:${agentInfo.email}`}>{agentInfo.email}</a>
+            <a
+              href={`mailto:${agentInfo.email}`}
+              className="inline-flex min-h-11 items-center py-2"
+            >
+              {agentInfo.email}
+            </a>
           </address>
           <a
             href="https://www.instagram.com/"
