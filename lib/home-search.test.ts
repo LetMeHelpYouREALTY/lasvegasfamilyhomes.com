@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
 import {
   HOME_SEARCH_PROPERTY_TYPE_ORDER,
+  SITEMAP_HOME_SEARCH_PROPERTY_TYPES,
   buildHomeSearchMetadata,
   buildHomeSearchPath,
   generateAllSeoPaths,
+  generateSitemapHomeSearchUrls,
   getDefaultHomeSearchConfig,
   parseSeoPath,
+  shouldIndexHomeSearch,
 } from "./home-search";
 
 describe("home-search SEO catalog", () => {
@@ -66,6 +69,40 @@ describe("home-search SEO catalog", () => {
     expect(config.location.slug).toBe("las-vegas");
     expect(buildHomeSearchPath("skye-canyon", "condo")).toBe(
       "/home-search/listings/v2/nv/skye-canyon/condo",
+    );
+  });
+
+  it("keeps thin zip×type and co-op facets out of the index", () => {
+    const zipFacet = parseSeoPath(["nv", "89011", "single-family"]);
+    const coOp = parseSeoPath(["nv", "summerlin", "co-op"]);
+    const summerlinSfr = parseSeoPath(["nv", "summerlin", "single-family"]);
+    const zipHub = parseSeoPath(["nv", "89011"]);
+    expect(shouldIndexHomeSearch(zipFacet!)).toBe(false);
+    expect(shouldIndexHomeSearch(coOp!)).toBe(false);
+    expect(shouldIndexHomeSearch(summerlinSfr!)).toBe(true);
+    expect(shouldIndexHomeSearch(zipHub!)).toBe(true);
+    expect(buildHomeSearchMetadata(zipFacet!).robots).toEqual({
+      index: false,
+      follow: true,
+    });
+  });
+
+  it("limits the sitemap catalog to named places + zip hubs", () => {
+    const urls = generateSitemapHomeSearchUrls();
+    expect(urls).toContain("/home-search/listings/v2/nv/summerlin");
+    expect(urls).toContain(
+      "/home-search/listings/v2/nv/summerlin/single-family",
+    );
+    expect(urls).toContain("/home-search/listings/v2/nv/89011");
+    expect(urls).not.toContain(
+      "/home-search/listings/v2/nv/89011/single-family",
+    );
+    expect(urls).not.toContain("/home-search/listings/v2/nv/summerlin/co-op");
+    const namedLocationCount = 11;
+    const zipCount = 20;
+    expect(urls.length).toBe(
+      namedLocationCount * (1 + SITEMAP_HOME_SEARCH_PROPERTY_TYPES.length) +
+        zipCount,
     );
   });
 });

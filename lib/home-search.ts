@@ -167,6 +167,46 @@ export const HOME_SEARCH_PROPERTY_TYPE_ORDER: HomeSearchPropertyTypeSlug[] = [
   "other",
 ];
 
+/**
+ * Property types worth requesting crawl/index for named places.
+ * Thin MLS facets (co-op, commercial, other, land, manufactured) stay
+ * reachable in the UI but are kept out of the sitemap — they drove the
+ * GSC "Discovered - currently not indexed" backlog (325 URLs, Nov 2026).
+ */
+export const SITEMAP_HOME_SEARCH_PROPERTY_TYPES: HomeSearchPropertyTypeSlug[] = [
+  "single-family",
+  "multi-family",
+  "condo",
+  "townhouse",
+];
+
+/** Types that are near-empty or referral-only in the Las Vegas MLS feed. */
+const THIN_PROPERTY_TYPES = new Set<HomeSearchPropertyTypeSlug>([
+  "co-op",
+  "commercial",
+  "other",
+  "land",
+  "manufactured",
+]);
+
+/**
+ * Whether Google should index this home-search URL.
+ * Zip × type facets and thin property types dilute crawl demand without
+ * unique content — keep them followable but out of the index.
+ */
+export function shouldIndexHomeSearch(config: HomeSearchConfig): boolean {
+  if (
+    config.propertyType &&
+    THIN_PROPERTY_TYPES.has(config.propertyType.slug)
+  ) {
+    return false;
+  }
+  if (config.location.kind === "zip" && config.propertyType) {
+    return false;
+  }
+  return true;
+}
+
 export const HOME_SEARCH_LOCATIONS: Record<string, HomeSearchLocation> = {
   "las-vegas": {
     slug: "las-vegas",
@@ -525,6 +565,27 @@ export function generateAllHomeSearchUrls(): string[] {
   ];
 }
 
+/**
+ * Curated home-search URLs for the XML sitemap.
+ * - Named city/community: hub + high-intent property types
+ * - ZIP hubs only (no zip×type combinatorial explosion)
+ * Per Google crawl-budget guidance: do not list URLs you do not want crawled.
+ */
+export function generateSitemapHomeSearchUrls(): string[] {
+  const urls: string[] = [];
+  for (const locationSlug of HOME_SEARCH_LOCATION_ORDER) {
+    const location = HOME_SEARCH_LOCATIONS[locationSlug];
+    urls.push(buildHomeSearchPath(locationSlug, null));
+    if (location.kind === "zip") {
+      continue;
+    }
+    for (const typeSlug of SITEMAP_HOME_SEARCH_PROPERTY_TYPES) {
+      urls.push(buildHomeSearchPath(locationSlug, typeSlug));
+    }
+  }
+  return urls;
+}
+
 export function buildHomeSearchConfig(
   location: HomeSearchLocation,
   propertyType: HomeSearchPropertyType | null,
@@ -647,7 +708,7 @@ export function buildHomeSearchMetadata(config: HomeSearchConfig): Metadata {
       images: [ogImage.url],
     },
     robots: {
-      index: true,
+      index: shouldIndexHomeSearch(config),
       follow: true,
     },
   };

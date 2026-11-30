@@ -1,9 +1,8 @@
 import { MetadataRoute } from "next";
-import { generateAllHomeSearchUrls } from "@/lib/home-search";
+import { generateSitemapHomeSearchUrls } from "@/lib/home-search";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.lasvegasfamilyhomes.com";
-  const lastModified = new Date();
 
   // Core pages
   const corePages = [
@@ -358,15 +357,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const homeSearchPages = generateAllHomeSearchUrls()
-    .filter(
-      (path) => path !== "/home-search" && path !== "/home-search/listings",
-    )
-    .map((path) => ({
-      url: `${baseUrl}${path}`,
-      priority: 0.8,
-      changeFrequency: "daily" as const,
-    }));
+  // Curated listing SEO URLs only — exclude thin zip×type facets that
+  // flooded GSC with "Discovered - currently not indexed" (Nov 2026 export).
+  const homeSearchPages = generateSitemapHomeSearchUrls().map((path) => ({
+    url: `${baseUrl}${path}`,
+    priority: 0.7,
+    changeFrequency: "daily" as const,
+  }));
 
   const allPages = [
     ...corePages,
@@ -379,9 +376,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...homeSearchPages,
   ];
 
+  // Omit uniform lastModified — stamping every URL with "now" is ignored by
+  // Google and flagged as frozen/uniform lastmod in AEO audits.
   return allPages.map((page) => ({
     url: page.url,
-    lastModified,
     changeFrequency: page.changeFrequency,
     priority: page.priority,
   }));
