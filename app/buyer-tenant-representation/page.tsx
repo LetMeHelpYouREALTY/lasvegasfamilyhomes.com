@@ -36,7 +36,16 @@ const steps = [
 
 export default function BuyerTenantPage() {
   return (
-    <LuxuryShell>
+    <LuxuryShell
+      seo={{
+        title: "Buyer & Tenant Representation",
+        description: "Buyer and tenant representation across Las Vegas, Henderson, and Summerlin. Dr. Jan Duffy, (702) 500-1955.",
+        path: "/buyer-tenant-representation",
+        breadcrumbs: [
+          { name: "Home", url: "/" },
+          { name: "Buyer & Tenant Representation", url: "/buyer-tenant-representation" },
+        ],
+      }}>
       <PageHero
         title="Representation"
         subtitle="Buyers / Tenants — a step-by-step purchase and lease guide."

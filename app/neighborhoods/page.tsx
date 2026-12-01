@@ -14,7 +14,16 @@ export const metadata: Metadata = {
 
 export default function NeighborhoodsPage() {
   return (
-    <LuxuryShell>
+    <LuxuryShell
+      seo={{
+        title: "Las Vegas Neighborhoods | Areas of Expertise",
+        description: "Summerlin, Henderson, The Ridges, Skye Canyon, Centennial Hills, Inspirada, Green Valley, Southern Highlands, Mountain's Edge, and North Las Vegas. Dr. Jan Duffy, (702) 500-1955.",
+        path: "/neighborhoods",
+        breadcrumbs: [
+          { name: "Home", url: "/" },
+          { name: "Neighborhoods", url: "/neighborhoods" },
+        ],
+      }}>
       <PageHero
         title="Areas of Expertise"
         subtitle="Master-planned villages, guard-gated enclaves, and valley neighborhoods — square footage, amenities, and commute, not slogans."

@@ -36,7 +36,16 @@ const stats = [
 
 export default function MarketTrendsPage() {
   return (
-    <LuxuryShell>
+    <LuxuryShell
+      seo={{
+        title: "Market Trends | Las Vegas Real Estate",
+        description: "Current Las Vegas Valley housing trends from GLVAR / LVR data. Median price, days on market, and inventory with Dr. Jan Duffy.",
+        path: "/market-trends",
+        breadcrumbs: [
+          { name: "Home", url: "/" },
+          { name: "Market Trends", url: "/market-trends" },
+        ],
+      }}>
       <PageHero
         title="Market Trends"
         subtitle={`${marketStats.source}. Figures move — verify before you price or offer.`}

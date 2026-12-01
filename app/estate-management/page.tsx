@@ -12,7 +12,16 @@ export const metadata: Metadata = {
 
 export default function EstateManagementPage() {
   return (
-    <LuxuryShell>
+    <LuxuryShell
+      seo={{
+        title: "Estate Management",
+        description: "Boutique estate management and listing preparation in Las Vegas with Dr. Jan Duffy. Call (702) 500-1955.",
+        path: "/estate-management",
+        breadcrumbs: [
+          { name: "Home", url: "/" },
+          { name: "Estate Management", url: "/estate-management" },
+        ],
+      }}>
       <PageHero
         title="Vacation Rental Management"
         subtitle="Full-service handling for owners who want income without the noise."

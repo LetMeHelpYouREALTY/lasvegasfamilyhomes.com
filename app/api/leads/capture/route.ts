@@ -283,7 +283,11 @@ function enrichSource(
   if (referrer) {
     try {
       const refUrl = new URL(referrer);
-      if (!refUrl.hostname.includes("heyberkshire.com")) {
+      const host = refUrl.hostname.toLowerCase();
+      const isOwnSite =
+        host.includes("lasvegasfamilyhomes.com") ||
+        host.includes("heyberkshire.com");
+      if (!isOwnSite) {
         return `referral/${refUrl.hostname}`;
       }
     } catch (e) {

@@ -13,7 +13,16 @@ export const metadata: Metadata = {
 
 export default function BlogIndexPage() {
   return (
-    <LuxuryShell>
+    <LuxuryShell
+      seo={{
+        title: "Blog | Las Vegas Family Homes",
+        description: "Guides to Summerlin entertaining, valley cafés, and how luxury listings move in Las Vegas. Dr. Jan Duffy, BHHS Nevada Properties.",
+        path: "/blog",
+        breadcrumbs: [
+          { name: "Home", url: "/" },
+          { name: "Blog", url: "/blog" },
+        ],
+      }}>
       <PageHero title="Blogs & Articles" image="/images/hero/blog.jpg" compact />
       <section className="lp-section bg-white">
         <div className="lp-container grid gap-10 md:grid-cols-3">

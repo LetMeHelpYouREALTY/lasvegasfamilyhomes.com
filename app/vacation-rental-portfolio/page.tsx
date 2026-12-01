@@ -14,7 +14,16 @@ export const metadata: Metadata = {
 
 export default function VacationRentalsPage() {
   return (
-    <LuxuryShell>
+    <LuxuryShell
+      seo={{
+        title: "Vacation Homes & Estate Rentals",
+        description: "Las Vegas estate rentals and vacation homes — Summerlin, Henderson, and the valley. Call (702) 500-1955.",
+        path: "/vacation-rental-portfolio",
+        breadcrumbs: [
+          { name: "Home", url: "/" },
+          { name: "Vacation Rentals", url: "/vacation-rental-portfolio" },
+        ],
+      }}>
       <PageHero
         title="Estate Rental Listings"
         subtitle="Seasonal stays, executive leases, and mid-term placements across the Las Vegas Valley."

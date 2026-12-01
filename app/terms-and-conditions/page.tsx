@@ -12,7 +12,16 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <LuxuryShell showWorkWithUs={false}>
+    <LuxuryShell
+      seo={{
+        title: "Terms & Privacy",
+        description: "Terms and privacy for Las Vegas Family Homes / Dr. Jan Duffy, Berkshire Hathaway HomeServices Nevada Properties.",
+        path: "/terms-and-conditions",
+        breadcrumbs: [
+          { name: "Home", url: "/" },
+          { name: "Terms & Privacy", url: "/terms-and-conditions" },
+        ],
+      }} showWorkWithUs={false}>
       <PageHero title="Terms & Privacy" compact />
       <section className="lp-section bg-white">
         <div className="lp-container max-w-3xl space-y-6 text-sm leading-7 text-luxury-muted">

@@ -28,7 +28,16 @@ const digital = [
 
 export default function ListingAgencyPage() {
   return (
-    <LuxuryShell>
+    <LuxuryShell
+      seo={{
+        title: "Listing Agency",
+        description: "List your Las Vegas home with Dr. Jan Duffy, Berkshire Hathaway HomeServices Nevada Properties. Call (702) 500-1955.",
+        path: "/listing-agency",
+        breadcrumbs: [
+          { name: "Home", url: "/" },
+          { name: "Listing Agency", url: "/listing-agency" },
+        ],
+      }}>
       <PageHero
         title="Listing Agency"
         subtitle="Targeted visibility for your property — sales and leases."

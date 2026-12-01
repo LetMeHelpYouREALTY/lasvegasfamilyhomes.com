@@ -12,7 +12,16 @@ export const metadata: Metadata = {
 
 export default function AgentPartnershipsPage() {
   return (
-    <LuxuryShell>
+    <LuxuryShell
+      seo={{
+        title: "Agent Partnerships",
+        description: "Partner with Dr. Jan Duffy and Berkshire Hathaway HomeServices Nevada Properties on Las Vegas referrals.",
+        path: "/agent-partnerships",
+        breadcrumbs: [
+          { name: "Home", url: "/" },
+          { name: "Agent Partnerships", url: "/agent-partnerships" },
+        ],
+      }}>
       <PageHero
         title="Agent Partnerships"
         subtitle="Referral and cooperating-broker relationships across Nevada and inbound relocation."

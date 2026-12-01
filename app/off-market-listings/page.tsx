@@ -15,7 +15,16 @@ export const metadata: Metadata = {
 
 export default function OffMarketPage() {
   return (
-    <LuxuryShell>
+    <LuxuryShell
+      seo={{
+        title: "Off-Market Listings & Sales Portfolio",
+        description: "Off-market and on-market Las Vegas listings with Dr. Jan Duffy. Call (702) 500-1955.",
+        path: "/off-market-listings",
+        breadcrumbs: [
+          { name: "Home", url: "/" },
+          { name: "Off-Market Listings", url: "/off-market-listings" },
+        ],
+      }}>
       <PageHero
         title="Listing Portfolio (Sales)"
         subtitle="On-market MLS inventory plus privately shopped homes that never hit the portal first."

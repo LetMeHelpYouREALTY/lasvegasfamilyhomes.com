@@ -12,7 +12,16 @@ export const metadata: Metadata = {
 
 export default function OptInPage() {
   return (
-    <LuxuryShell>
+    <LuxuryShell
+      seo={{
+        title: "SMS Opt-In",
+        description: "Opt in to text updates from Dr. Jan Duffy, Berkshire Hathaway HomeServices Nevada Properties. Call (702) 500-1955.",
+        path: "/opt-in",
+        breadcrumbs: [
+          { name: "Home", url: "/" },
+          { name: "SMS Opt-In", url: "/opt-in" },
+        ],
+      }}>
       <PageHero
         title="Register for Deals"
         subtitle="New listings, quiet shops, and rental inventory — sent when it matches what you asked for."
