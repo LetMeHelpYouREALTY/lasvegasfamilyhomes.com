@@ -1,4 +1,5 @@
 import { MlsDisclaimer } from "@/components/luxury/NapBlock";
+import LazyRealScoutMount from "@/components/realscout/LazyRealScoutMount";
 import { REALSCOUT_AGENT_ID } from "@/lib/home-search";
 
 type OfficeListingsUnderHeroProps = {
@@ -47,7 +48,9 @@ export default function OfficeListingsUnderHero({
           Newest listings through RealScout and the Greater Las Vegas
           Association of REALTORS® MLS. Call (702) 500-1955 to tour.
         </p>
-        <div dangerouslySetInnerHTML={{ __html: widget }} />
+        <LazyRealScoutMount>
+          <div dangerouslySetInnerHTML={{ __html: widget }} />
+        </LazyRealScoutMount>
         <MlsDisclaimer className="mt-8" />
       </section>
     );
@@ -60,10 +63,11 @@ export default function OfficeListingsUnderHero({
         <p className="mt-3 text-center font-sans text-[11px] uppercase tracking-luxury text-luxury-muted">
           Live MLS · RealScout · GLVAR
         </p>
-        <div
-          className="mt-10"
-          dangerouslySetInnerHTML={{ __html: widget }}
-        />
+        <div className="mt-10">
+          <LazyRealScoutMount>
+            <div dangerouslySetInnerHTML={{ __html: widget }} />
+          </LazyRealScoutMount>
+        </div>
         <MlsDisclaimer className="mt-10" />
       </div>
     </section>

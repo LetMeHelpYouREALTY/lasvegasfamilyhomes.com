@@ -57,7 +57,7 @@ export default function RootLayout({
             __html: JSON.stringify(localBusinessJsonLd),
           }}
         />
-        {/* RealScout UMD loads once via RealScoutScript (afterInteractive, type=module) */}
+        {/* RealScout UMD: lazyOnload once (id=realscout-web-components) — after LCP */}
         {/* Calendly + WidgetBe deferred past LCP */}
         <Script
           src="https://assets.calendly.com/assets/external/widget.js"

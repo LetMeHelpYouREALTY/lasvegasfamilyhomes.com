@@ -7,6 +7,7 @@ import ConnectForm from "@/components/luxury/ConnectForm";
 import NapBlock from "@/components/luxury/NapBlock";
 import { WorkWithUs } from "@/components/luxury/PageHero";
 import OfficeListingsUnderHero from "@/components/realscout/OfficeListingsUnderHero";
+import LazyRealScoutMount from "@/components/realscout/LazyRealScoutMount";
 import FAQSection from "@/components/sections/FAQSection";
 import {
   aboutCopy,
@@ -108,6 +109,7 @@ export default function Home() {
             fill
             priority
             fetchPriority="high"
+            quality={70}
             sizes="100vw"
             className="object-cover"
           />
@@ -152,11 +154,13 @@ export default function Home() {
               Search Las Vegas Family Homes
             </h2>
             <div className="realscout-wrapper">
-              <div
-                dangerouslySetInnerHTML={{
-                  __html: `<realscout-simple-search agent-encoded-id="${REALSCOUT_AGENT_ID}"></realscout-simple-search>`,
-                }}
-              />
+              <LazyRealScoutMount>
+                <div
+                  dangerouslySetInnerHTML={{
+                    __html: `<realscout-simple-search agent-encoded-id="${REALSCOUT_AGENT_ID}"></realscout-simple-search>`,
+                  }}
+                />
+              </LazyRealScoutMount>
             </div>
           </div>
         </section>
