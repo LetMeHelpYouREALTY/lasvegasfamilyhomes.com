@@ -1,6 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
 import OfficeListingsUnderHero from "@/components/realscout/OfficeListingsUnderHero";
+import WorkWithUsActions from "@/components/luxury/WorkWithUsActions";
 import { cn } from "@/lib/utils";
 
 type PageHeroProps = {
@@ -84,9 +84,7 @@ export function WorkWithUs({
           Summerlin — Live MLS via RealScout, Berkshire Hathaway HomeServices
           Nevada Properties. Call (702) 500-1955.
         </p>
-        <Link href="/contact" className="lp-btn lp-btn-light mt-10">
-          Contact Us
-        </Link>
+        <WorkWithUsActions />
       </div>
     </section>
   );

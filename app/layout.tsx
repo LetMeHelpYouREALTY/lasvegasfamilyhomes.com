@@ -58,7 +58,11 @@ export default function RootLayout({
           }}
         />
         {/* RealScout UMD: lazyOnload once (id=realscout-web-components) — after LCP */}
-        {/* Calendly + WidgetBe deferred past LCP */}
+        {/* Calendly CSS + JS once; buttons open popup without reloading the script */}
+        <link
+          href="https://assets.calendly.com/assets/external/widget.css"
+          rel="stylesheet"
+        />
         <Script
           src="https://assets.calendly.com/assets/external/widget.js"
           strategy="lazyOnload"
@@ -73,7 +77,7 @@ export default function RootLayout({
           window.widgetTracker("send","pageview");
         `}</Script>
       </head>
-      <body className="font-sans">
+      <body className="font-sans pb-[4.5rem] md:pb-0">
         {children}
         <RealScoutScript />
         <WidgetBeA11yFix />

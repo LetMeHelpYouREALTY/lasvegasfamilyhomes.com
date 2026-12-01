@@ -5,9 +5,11 @@ import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import ConnectForm from "@/components/luxury/ConnectForm";
 import NapBlock from "@/components/luxury/NapBlock";
+import HeroEngagementCtas from "@/components/luxury/HeroEngagementCtas";
 import { WorkWithUs } from "@/components/luxury/PageHero";
 import OfficeListingsUnderHero from "@/components/realscout/OfficeListingsUnderHero";
 import LazyRealScoutMount from "@/components/realscout/LazyRealScoutMount";
+import CalendlyButton from "@/components/calendly/CalendlyButton";
 import FAQSection from "@/components/sections/FAQSection";
 import {
   aboutCopy,
@@ -144,6 +146,7 @@ export default function Home() {
                 Search MLS
               </Link>
             </div>
+            <HeroEngagementCtas />
           </div>
         </section>
 
@@ -303,6 +306,16 @@ export default function Home() {
               <span>GLVAR MLS</span>
               <span>Equal Housing Opportunity</span>
             </div>
+            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+              <Link href="/reviews" className="lp-btn lp-btn-outline min-h-11">
+                Read Reviews
+              </Link>
+              <CalendlyButton
+                text="Book a Consultation"
+                className="lp-btn lp-btn-dark min-h-11"
+                ariaLabel="Book a consultation after reading client reviews"
+              />
+            </div>
           </div>
         </section>
 
@@ -344,16 +357,6 @@ export default function Home() {
         </section>
 
         <NapBlock />
-
-        <section className="lp-section bg-white">
-          <div className="lp-container max-w-3xl">
-            <ConnectForm
-              source="homepage-contact-details"
-              heading="Submit a Message"
-              subheading={`Get in Touch · ${aboutCopy.subtitleLeft}`}
-            />
-          </div>
-        </section>
 
         <WorkWithUs />
         <FAQSection

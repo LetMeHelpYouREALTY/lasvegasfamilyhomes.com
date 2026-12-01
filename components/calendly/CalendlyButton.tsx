@@ -1,6 +1,5 @@
 "use client";
 
-import Script from "next/script";
 import "./types";
 
 interface CalendlyButtonProps {
@@ -8,38 +7,36 @@ interface CalendlyButtonProps {
   text?: string;
   className?: string;
   children?: React.ReactNode;
+  ariaLabel?: string;
 }
 
+/**
+ * Opens Calendly popup. Relies on root-layout lazyOnload of widget.js —
+ * do not load the script again here (PSI flagged duplicate third-party weight).
+ */
 export default function CalendlyButton({
   url = "https://calendly.com/drjanduffy/appointment",
   text = "Schedule time with me",
-  className = "inline-flex items-center justify-center bg-blue-600 text-white px-6 py-3 rounded-md font-semibold hover:bg-blue-700 transition-colors",
+  className = "inline-flex min-h-11 items-center justify-center bg-luxury-charcoal px-6 py-3 font-sans text-[11px] uppercase tracking-luxury text-white transition hover:opacity-90",
   children,
+  ariaLabel,
 }: CalendlyButtonProps) {
-  const handleClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    if (window.Calendly) {
+  const handleClick = () => {
+    if (typeof window !== "undefined" && window.Calendly) {
       window.Calendly.initPopupWidget({ url });
+      return;
     }
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   return (
-    <>
-      <link
-        href="https://assets.calendly.com/assets/external/widget.css"
-        rel="stylesheet"
-      />
-      <Script
-        src="https://assets.calendly.com/assets/external/widget.js"
-        strategy="lazyOnload"
-      />
-      <a
-        href=""
-        onClick={handleClick}
-        className={className}
-      >
-        {children || text}
-      </a>
-    </>
+    <button
+      type="button"
+      onClick={handleClick}
+      className={className}
+      aria-label={ariaLabel ?? text}
+    >
+      {children || text}
+    </button>
   );
 }

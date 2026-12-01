@@ -63,7 +63,10 @@ export default function Footer() {
               <Link href="/blog">Blog</Link>
             </li>
             <li>
-              <Link href="/contact">Contact</Link>
+              <Link href="/home-valuation">Home Valuation</Link>
+            </li>
+            <li>
+              <Link href="/contact">Contact / Schedule</Link>
             </li>
           </ul>
         </div>

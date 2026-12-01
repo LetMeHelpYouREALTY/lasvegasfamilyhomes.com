@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, X } from "lucide-react";
 import { luxuryNav, sidemenu, type SidemenuItem } from "@/lib/luxury";
 import ContactModal, { openContactModal } from "@/components/luxury/ContactModal";
+import MobileActionBar from "@/components/layouts/MobileActionBar";
+import { CTA_PHONE, CTA_TEL } from "@/lib/luxury";
 import { cn } from "@/lib/utils";
 
 export default function Navbar() {
@@ -71,7 +73,14 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <div className="ml-auto flex items-center gap-6">
+          <div className="ml-auto flex items-center gap-4 md:gap-6">
+            <a
+              href={CTA_TEL}
+              className="hidden font-sans text-[11px] uppercase tracking-luxury sm:inline"
+              aria-label={`Call ${CTA_PHONE}`}
+            >
+              {CTA_PHONE}
+            </a>
             <button
               type="button"
               onClick={openContactModal}
@@ -102,7 +111,25 @@ export default function Navbar() {
 
       {menuOpen && (
         <div className="fixed inset-0 z-40 bg-white pt-[88px] text-luxury-ink">
-          <div className="mx-auto h-full max-w-lg overflow-y-auto px-8 py-10">
+          <div className="mx-auto h-full max-w-lg overflow-y-auto px-8 pb-28 pt-10">
+            <div className="mb-8 flex flex-col gap-3 sm:hidden">
+              <a
+                href={CTA_TEL}
+                className="lp-btn lp-btn-dark min-h-11 text-center"
+              >
+                Call {CTA_PHONE}
+              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  openContactModal();
+                }}
+                className="lp-btn lp-btn-outline min-h-11"
+              >
+                Send a Message
+              </button>
+            </div>
             <ul className="space-y-1">
               {sidemenu.map((item) => (
                 <SidemenuRow
@@ -125,6 +152,7 @@ export default function Navbar() {
         Contact Us
       </button>
 
+      {!menuOpen && <MobileActionBar />}
       <ContactModal />
     </>
   );
