@@ -190,7 +190,7 @@ export default function HomeSearchHubPage() {
             <p className="text-slate-700">
               {agentInfo.name}, {agentInfo.title} · {agentInfo.brokerage}
             </p>
-            <p className="text-slate-700">{officeInfo.address.full}</p>
+            <p className="text-slate-700">License {agentInfo.license}</p>
             <p className="text-slate-700">
               {officeInfo.hours.weekday}; {officeInfo.hours.weekend};{" "}
               {officeInfo.hours.sunday}
@@ -200,11 +200,11 @@ export default function HomeSearchHubPage() {
                 Call {agentInfo.phone}
               </a>
               <a
-                href={officeInfo.mapsDirections}
+                href={officeInfo.bookCallUrl}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener"
               >
-                Directions
+                Book a call
               </a>
               <a
                 href={officeInfo.googleReviews}

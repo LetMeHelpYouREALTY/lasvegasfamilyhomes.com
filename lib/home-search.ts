@@ -324,7 +324,7 @@ export const HOME_SEARCH_LOCATIONS: Record<string, HomeSearchLocation> = {
     mapQuery: "89134",
     mapZoom: 13,
     blurb:
-      "ZIP 89134 covers the west valley around W Lake Mead Blvd, including Dr. Jan’s BHHS office.",
+      "ZIP 89134 covers the west valley around W Lake Mead Blvd.",
   },
   "89135": {
     slug: "89135",
@@ -817,7 +817,7 @@ function buildFaqs(
     },
     {
       question: `Who is the listing agent for these ${place} properties?`,
-      answer: `${agentInfo.name} with ${agentInfo.brokerage} (License ${agentInfo.license}) can represent you as a buyer at no extra listing-side cost. Office: ${officeInfo.address.full}. Hours: ${officeInfo.hours.weekday}; ${officeInfo.hours.weekend}; ${officeInfo.hours.sunday}.`,
+      answer: `${agentInfo.name} with ${agentInfo.brokerage} (License ${agentInfo.license}) can represent you as a buyer at no extra listing-side cost. Hours: ${officeInfo.hours.weekday}; ${officeInfo.hours.weekend}; ${officeInfo.hours.sunday}.`,
     },
   ];
 }

@@ -270,8 +270,6 @@ export const aboutCopy = {
 
 export const nap = {
   name: businessName(),
-  street: officeInfo.address.street,
-  cityStateZip: `${officeInfo.address.city}, ${officeInfo.address.state} ${officeInfo.address.zip}`,
   full: officeInfo.address.full,
   phone: agentInfo.phone,
   tel: agentInfo.phoneTel,
@@ -279,8 +277,7 @@ export const nap = {
   hoursWeekday: officeInfo.hours.weekday,
   hoursWeekend: officeInfo.hours.weekend,
   hoursSunday: officeInfo.hours.sunday,
-  mapsEmbed: officeInfo.mapsEmbed,
-  mapsDirections: officeInfo.mapsDirections,
+  bookCallUrl: officeInfo.bookCallUrl,
   googleReviews: officeInfo.googleReviews,
   license: LICENSE,
 };
@@ -323,16 +320,9 @@ export const localBusinessJsonLd = {
       logo: `${siteConfig.url}/images/dr-jan-duffy.jpg`,
       address: {
         "@type": "PostalAddress",
-        streetAddress: officeInfo.address.street,
         addressLocality: officeInfo.address.city,
         addressRegion: officeInfo.address.state,
-        postalCode: officeInfo.address.zip,
         addressCountry: "US",
-      },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: officeInfo.coordinates.lat,
-        longitude: officeInfo.coordinates.lng,
       },
       openingHoursSpecification: [
         {

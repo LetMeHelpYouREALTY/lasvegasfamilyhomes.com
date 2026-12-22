@@ -9,13 +9,13 @@ import { buildMarketingPageGraph } from "@/lib/schema";
 export const metadata: Metadata = {
   title: "Contact Us | Dr. Jan Duffy | Las Vegas Family Homes",
   description:
-    "Contact Dr. Jan Duffy at Berkshire Hathaway HomeServices Nevada Properties. 9406 W Lake Mead Blvd, Suite 100, Las Vegas, NV 89134. Call (702) 500-1955.",
+    "Contact Dr. Jan Duffy at Berkshire Hathaway HomeServices Nevada Properties, License S.0197614.LLC. Call (702) 500-1955.",
 };
 
 const contactGraph = buildMarketingPageGraph({
   name: "Contact Dr. Jan Duffy",
   description:
-    "Contact Dr. Jan Duffy at Berkshire Hathaway HomeServices Nevada Properties. 9406 W Lake Mead Blvd, Suite 100, Las Vegas, NV 89134. Call (702) 500-1955.",
+    "Contact Dr. Jan Duffy at Berkshire Hathaway HomeServices Nevada Properties, License S.0197614.LLC. Call (702) 500-1955.",
   path: "/contact",
   breadcrumbs: [
     { name: "Home", url: "/" },

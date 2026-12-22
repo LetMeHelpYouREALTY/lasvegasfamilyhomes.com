@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Instagram } from "lucide-react";
-import { agentInfo, officeInfo, siteConfig } from "@/lib/site-config";
+import { agentInfo, siteConfig } from "@/lib/site-config";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -75,10 +75,7 @@ export default function Footer() {
           <address className="not-italic text-sm leading-relaxed text-white/80">
             {agentInfo.name}
             <br />
-            {officeInfo.address.street}
-            <br />
-            {officeInfo.address.city}, {officeInfo.address.state}{" "}
-            {officeInfo.address.zip}
+            Berkshire Hathaway HomeServices Nevada Properties · License S.0197614.LLC
             <br />
             <a
               href={agentInfo.phoneTel}

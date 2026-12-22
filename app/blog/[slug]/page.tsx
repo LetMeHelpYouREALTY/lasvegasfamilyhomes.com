@@ -101,10 +101,8 @@ export default async function BlogPostPage(props: PageProps) {
           name: "Berkshire Hathaway HomeServices Nevada Properties",
           address: {
             "@type": "PostalAddress",
-            streetAddress: officeInfo.address.street,
             addressLocality: officeInfo.address.city,
             addressRegion: officeInfo.address.state,
-            postalCode: officeInfo.address.zip,
           },
         },
         mainEntityOfPage: { "@id": `${pageUrl}#webpage` },

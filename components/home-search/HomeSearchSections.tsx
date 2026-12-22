@@ -129,8 +129,7 @@ export default function HomeSearchSections({
               Work with {agentInfo.name}
             </h2>
             <p className="mb-4 text-slate-600">
-              {agentInfo.brokerage} · License {agentInfo.license}.{" "}
-              {officeInfo.address.full}.
+              {agentInfo.brokerage} · License {agentInfo.license}.
             </p>
             <p className="mb-6 text-slate-600">
               Hours: {officeInfo.hours.weekday}. {officeInfo.hours.weekend}.{" "}
@@ -145,13 +144,13 @@ export default function HomeSearchSections({
                 Call {agentInfo.phone}
               </a>
               <a
-                href={officeInfo.mapsDirections}
+                href={officeInfo.bookCallUrl}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener"
                 className="inline-flex items-center gap-2 rounded-md border border-slate-300 px-4 py-2 font-medium text-slate-800 no-underline hover:bg-slate-50"
               >
                 <Navigation className="h-4 w-4" aria-hidden="true" />
-                Directions
+                Book a call
               </a>
               <a
                 href={officeInfo.googleReviews}
@@ -173,13 +172,6 @@ export default function HomeSearchSections({
               {officeInfo.hours.sunday}
             </p>
           </div>
-          <iframe
-            title="Berkshire Hathaway HomeServices Nevada Properties office map"
-            src={officeInfo.mapsEmbed}
-            className="h-72 w-full rounded-lg border-0"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
         </div>
       </section>
 
@@ -188,7 +180,7 @@ export default function HomeSearchSections({
         systems, including the Greater Las Vegas Association of REALTORS®
         (GLVAR), and is deemed reliable but not guaranteed. Equal Housing
         Opportunity. {agentInfo.name}, License {agentInfo.license},{" "}
-        {agentInfo.brokerage}. {officeInfo.address.full}. Call {agentInfo.phone}
+        {agentInfo.brokerage}. Call {agentInfo.phone}
         .
       </p>
     </div>

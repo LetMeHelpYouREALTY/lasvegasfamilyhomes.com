@@ -146,7 +146,7 @@ const faqCategories = [
       },
       {
         q: "How do I contact Dr. Jan Duffy?",
-        a: "Call or text (702) 500-1955 or email DrDuffy@bhhsnv.com. Office located at 9406 W Lake Mead Blvd, Suite 100, Las Vegas, NV 89134.",
+        a: "Call or text (702) 500-1955 or email DrDuffy@bhhsnv.com, or book a call online.",
       },
       {
         q: "What areas does Dr. Jan cover?",

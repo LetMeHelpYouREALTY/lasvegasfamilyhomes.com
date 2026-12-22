@@ -30,15 +30,9 @@ export const agentInfo = {
 export const officeInfo = {
   name: "Berkshire Hathaway HomeServices Nevada Properties",
   address: {
-    street: "9406 W Lake Mead Blvd, Suite 100",
     city: "Las Vegas",
     state: "NV",
-    zip: "89134",
-    full: "9406 W Lake Mead Blvd, Suite 100, Las Vegas, NV 89134",
-  },
-  coordinates: {
-    lat: 36.1893,
-    lng: -115.2821,
+    full: "Berkshire Hathaway HomeServices Nevada Properties · License S.0197614.LLC",
   },
   phone: "(702) 500-1955",
   phoneTel: "tel:+17025001955",
@@ -47,10 +41,8 @@ export const officeInfo = {
     weekend: "Saturday 10am–4pm",
     sunday: "Sunday by appointment",
   },
-  mapsEmbed:
-    "https://maps.google.com/maps?q=9406+W+Lake+Mead+Blvd+Suite+100,+Las+Vegas,+NV+89134&t=&z=15&ie=UTF8&iwloc=&output=embed",
-  mapsDirections:
-    "https://www.google.com/maps/dir//9406+W+Lake+Mead+Blvd+Suite+100,+Las+Vegas,+NV+89134",
+  bookCallUrl:
+    "https://calendly.com/drjanduffy/15min?utm_source=lasvegasfamilyhomes-com&utm_medium=website&utm_campaign=book-a-call",
   googleReviews:
     "https://www.google.com/search?q=Dr+Jan+Duffy+Berkshire+Hathaway+HomeServices+Nevada+Properties+reviews",
 };

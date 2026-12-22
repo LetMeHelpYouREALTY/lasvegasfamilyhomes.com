@@ -173,7 +173,7 @@ export default function FamilyHomePage({
           <ConnectForm
             source={page.source ?? page.slug}
             heading="Talk with Dr. Jan Duffy"
-            subheading={`${nap.phone} · ${nap.street}, ${nap.cityStateZip}`}
+            subheading={`${nap.phone} · ${nap.full}`}
           />
         </div>
       </section>

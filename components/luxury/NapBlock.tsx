@@ -1,26 +1,26 @@
 import Link from "next/link";
-import { Phone, MapPin, Clock, Star } from "lucide-react";
+import { Phone, Building2, Clock, Star } from "lucide-react";
 import { nap } from "@/lib/luxury";
 
 export default function NapBlock() {
   return (
-    <section className="bg-luxury-cream py-16" aria-label="Office location">
+    <section className="bg-luxury-cream py-16" aria-label="Contact details">
       <div className="lp-container">
         <div className="grid gap-10 lg:grid-cols-2">
           <div>
-            <p className="lp-kicker mb-3">Visit the office</p>
+            <p className="lp-kicker mb-3">Get in touch</p>
             <h2 className="mb-6 text-[32px] md:text-[40px]">Contact Details</h2>
             <p className="font-serif text-xl">{nap.name}</p>
             <ul className="mt-6 space-y-4 text-sm text-luxury-muted">
               <li className="flex gap-3">
-                <MapPin
+                <Building2
                   className="mt-0.5 h-4 w-4 shrink-0"
                   aria-hidden="true"
                 />
                 <span>
-                  {nap.street}
+                  Berkshire Hathaway HomeServices Nevada Properties
                   <br />
-                  {nap.cityStateZip}
+                  License S.0197614.LLC
                 </span>
               </li>
               <li className="flex gap-3">
@@ -48,12 +48,12 @@ export default function NapBlock() {
                 Call
               </a>
               <a
-                href={nap.mapsDirections}
+                href={nap.bookCallUrl}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener"
                 className="lp-btn lp-btn-outline"
               >
-                Directions
+                Book a call
               </a>
               <a
                 href={nap.googleReviews}
@@ -69,15 +69,6 @@ export default function NapBlock() {
               License {nap.license} · Berkshire Hathaway HomeServices Nevada
               Properties
             </p>
-          </div>
-          <div className="min-h-[280px] overflow-hidden bg-neutral-200">
-            <iframe
-              title="Map to Berkshire Hathaway HomeServices Nevada Properties"
-              src={nap.mapsEmbed}
-              className="h-full min-h-[280px] w-full border-0"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
           </div>
         </div>
       </div>

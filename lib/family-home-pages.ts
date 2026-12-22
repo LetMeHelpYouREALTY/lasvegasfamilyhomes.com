@@ -44,7 +44,7 @@ export type FamilyHomePageContent = {
 const listingsSearch = `<realscout-simple-search agent-encoded-id="${REALSCOUT_AGENT_ID}"></realscout-simple-search>`;
 
 const phone = agentInfo.phone;
-const nap = `${officeInfo.address.street}, ${officeInfo.address.city}, ${officeInfo.address.state} ${officeInfo.address.zip}`;
+const nap = officeInfo.address.full;
 
 export const familyHomePages: Record<string, FamilyHomePageContent> = {
   "family-homes": {
@@ -469,7 +469,7 @@ export const familyHomePages: Record<string, FamilyHomePageContent> = {
         kicker: "NAP",
         heading: "Read Google Reviews and Share Yours",
         headingLevel: 3,
-        body: `Office: ${nap}. Hours: ${officeInfo.hours.weekday}; ${officeInfo.hours.weekend}; ${officeInfo.hours.sunday}. After closing, Google is the right place to leave the review so the next buyer sees the same NAP.`,
+        body: `${nap}. Hours: ${officeInfo.hours.weekday}; ${officeInfo.hours.weekend}; ${officeInfo.hours.sunday}. After closing, Google is the right place to leave the review so the next buyer sees the same NAP.`,
         image: "/images/hero/about.jpg",
         alt: "Professional Las Vegas real estate office interior",
         reverse: true,

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import LuxuryShell from "@/components/luxury/LuxuryShell";
 import PageHero from "@/components/luxury/PageHero";
 import { smsConsentCopy } from "@/lib/luxury";
-import { agentInfo, officeInfo, siteConfig } from "@/lib/site-config";
+import { agentInfo, siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Terms & Privacy | Las Vegas Family Homes",
@@ -27,7 +27,7 @@ export default function TermsPage() {
         <div className="lp-container max-w-3xl space-y-6 text-sm leading-7 text-luxury-muted">
           <p>
             {siteConfig.name} is operated by {agentInfo.name}, License{" "}
-            {agentInfo.license}, {agentInfo.brokerage}, {officeInfo.address.full}.
+            {agentInfo.license}, {agentInfo.brokerage}.
             Phone {agentInfo.phone}. Email {agentInfo.email}.
           </p>
           <h2 className="text-2xl text-luxury-ink">SMS and email consent</h2>
