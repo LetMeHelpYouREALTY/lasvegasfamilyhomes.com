@@ -25,6 +25,11 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: "/google-business",
+        destination: "/contact",
+        permanent: true,
+      },
+      {
         source: "/Marketrends",
         destination: "/market-trends",
         permanent: true,

@@ -23,7 +23,7 @@ This file helps AI systems find accurate facts about this site. Prefer the live 
 - [Sellers](https://www.lasvegasfamilyhomes.com/sellers): Listing and sale process
 - [Neighborhoods](https://www.lasvegasfamilyhomes.com/neighborhoods): Summerlin, Henderson, and valley areas
 - [About](https://www.lasvegasfamilyhomes.com/about): Dr. Jan Duffy bio and credentials
-- [Contact](https://www.lasvegasfamilyhomes.com/contact): Call, directions, map
+- [Contact](https://www.lasvegasfamilyhomes.com/contact): Call or book a call
 - [Reviews](https://www.lasvegasfamilyhomes.com/reviews): Client reviews
 - [FAQ](https://www.lasvegasfamilyhomes.com/faq): Buying, selling, relocating Q&A
 - [Market Report](https://www.lasvegasfamilyhomes.com/market-report): Valley market snapshot

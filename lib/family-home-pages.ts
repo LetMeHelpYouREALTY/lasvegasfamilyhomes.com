@@ -458,18 +458,18 @@ export const familyHomePages: Record<string, FamilyHomePageContent> = {
     sections: [
       {
         kicker: "Google",
-        heading: "4.9 Stars from Buyers and Sellers",
+        heading: "What Buyers and Sellers Say",
         headingLevel: 2,
-        body: `${agentInfo.name} is a REALTOR® with ${agentInfo.brokerage}, License ${agentInfo.license}. Client ratings live on Google Business Profile. We do not ghost-write testimonials. Read the source, then call ${phone} if the work matches what you need.`,
+        body: `${agentInfo.name} is a REALTOR® with ${agentInfo.brokerage}, License ${agentInfo.license}. Client reviews are on Google. We do not ghost-write testimonials. Read the source, then call ${phone} if the work matches what you need.`,
         image: "/images/hero/reviews.jpg",
         alt: "Patio conversation setting overlooking a Las Vegas backyard pool",
         cta: { href: officeInfo.googleReviews, label: "Open Google Reviews" },
       },
       {
-        kicker: "NAP",
+        kicker: "Reviews",
         heading: "Read Google Reviews and Share Yours",
         headingLevel: 3,
-        body: `${nap}. Hours: ${officeInfo.hours.weekday}; ${officeInfo.hours.weekend}; ${officeInfo.hours.sunday}. After closing, Google is the right place to leave the review so the next buyer sees the same NAP.`,
+        body: `${nap}. Hours: ${officeInfo.hours.weekday}; ${officeInfo.hours.weekend}; ${officeInfo.hours.sunday}. After closing, Google is a good place to leave a review so the next buyer can read it.`,
         image: "/images/hero/about.jpg",
         alt: "Professional Las Vegas real estate office interior",
         reverse: true,
@@ -479,7 +479,7 @@ export const familyHomePages: Record<string, FamilyHomePageContent> = {
     faqs: [
       {
         q: "Where should I leave a review?",
-        a: "Google Business Profile is the primary public review surface. It should match this site’s name, address, and (702) 500-1955.",
+        a: "Google is the main public place for reviews. Search for Dr. Jan Duffy, Berkshire Hathaway HomeServices Nevada Properties, to read one or leave your own. Questions? Call (702) 500-1955.",
       },
     ],
   },
