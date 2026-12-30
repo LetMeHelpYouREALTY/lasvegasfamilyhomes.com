@@ -22,7 +22,7 @@ const aboutGraph = buildMarketingPageGraph({
 export const metadata: Metadata = {
   title: "About Las Vegas Family Homes | Dr. Jan Duffy",
   description:
-    "Dr. Jan Duffy specializes in branded marketing for families, investors, and high-net-worth clients buying, selling, and leasing homes across Las Vegas, Henderson, and Summerlin. License S.0197614.LLC.",
+    "Dr. Jan Duffy specializes in branded marketing for relocating buyers, investors, and high-net-worth clients buying, selling, and leasing homes across Las Vegas, Henderson, and Summerlin. License S.0197614.LLC.",
 };
 
 const services = [

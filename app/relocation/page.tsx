@@ -52,19 +52,19 @@ const relocationSchema = {
 const popularRelocationAreas = [
   {
     name: "Summerlin",
-    best: "Families, professionals",
+    best: "Parks, trails, Red Rock access",
     highlights: "Nearby public schools, 150+ parks, Red Rock Canyon proximity, master-planned living",
     from: "$500K",
   },
   {
     name: "Henderson",
-    best: "Families, retirees",
-    highlights: "Public crime maps online, nearby public schools, community feel, diverse neighborhoods",
+    best: "Wide price range, parks, golf",
+    highlights: "Nearby public schools, parks, community events, diverse neighborhoods",
     from: "$450K",
   },
   {
     name: "Green Valley",
-    best: "Established families",
+    best: "Mature landscaping, golf",
     highlights: "Mature landscaping, championship golf, shopping and dining, Henderson location",
     from: "$480K",
   },
@@ -82,7 +82,7 @@ const popularRelocationAreas = [
   },
   {
     name: "Inspirada",
-    best: "Families, active adults",
+    best: "Resort-style pools, trails",
     highlights: "Resort-style pools, extensive trails, new homes, Henderson convenience",
     from: "$450K",
   },
@@ -141,7 +141,7 @@ export default function RelocationPage() {
             <h2 className="text-2xl font-bold mb-4 text-center">Why People Are Moving to Las Vegas</h2>
             <p className="text-slate-300 text-center max-w-3xl mx-auto mb-8">
               Las Vegas has become one of the fastest-growing cities in America, attracting 
-              families, professionals, and retirees from across the country. Here's why so 
+              buyers from across the country. Here's why so 
               many people are making the move to Southern Nevada.
             </p>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -281,7 +281,7 @@ export default function RelocationPage() {
                 <ul className="space-y-2 text-slate-700">
                   <li className="flex items-start">
                     <CheckCircle className="h-4 w-4 text-green-500 mr-2 mt-1 flex-shrink-0" />
-                    <span>School ratings and test score comparisons</span>
+                    <span>School names by area (check zoning with CCSD)</span>
                   </li>
                   <li className="flex items-start">
                     <CheckCircle className="h-4 w-4 text-green-500 mr-2 mt-1 flex-shrink-0" />
@@ -305,7 +305,7 @@ export default function RelocationPage() {
             <h2 className="text-2xl font-bold mb-4 text-center">Moving from California?</h2>
             <p className="text-blue-100 text-center max-w-3xl mx-auto mb-8">
               California to Nevada is one of the most popular relocation routes in the country. 
-              Thousands of California families move to Las Vegas each year seeking lower costs, 
+              Thousands of Californians move to Las Vegas each year seeking lower costs, 
               no state income tax, and a better quality of life. Here's what the numbers look like.
             </p>
             <div className="grid md:grid-cols-2 gap-8">
@@ -391,8 +391,8 @@ export default function RelocationPage() {
                   a: "Absolutely. Dr. Jan provides virtual tours, video walkthroughs, and detailed neighborhood analysis so you can purchase confidently before relocating. Many clients buy their Las Vegas home without ever visiting in person until closing day.",
                 },
                 {
-                  q: "What are the best areas for families relocating to Las Vegas?",
-                  a: "Summerlin, Henderson (especially Green Valley and Inspirada), and Skye Canyon are popular for their parks, trails, and newer schools. School ratings and police crime maps are public, and Dr. Jan can match you with the right area based on your specific priorities—commute, budget, size, and lifestyle.",
+                  q: "Which Las Vegas areas do relocating buyers compare most?",
+                  a: "Summerlin, Henderson (especially Green Valley and Inspirada), and Skye Canyon are often compared for their parks and trails. School assignments are set by address (check zoning with CCSD), crime data is public on the police department's crime map, and Dr. Jan can match you with the right area based on your specific priorities—commute, budget, size, and lifestyle.",
                 },
                 {
                   q: "How does the cost of living compare to California?",
@@ -408,7 +408,7 @@ export default function RelocationPage() {
                 },
                 {
                   q: "Where can I compare Las Vegas area crime and school data myself?",
-                  a: "Henderson Police and LVMPD publish crime data online; Clark County School District lists campus names by address. Compare Summerlin, Green Valley, Inspirada, or any street against those primary sources. Dr. Jan can point you to the links for areas you are touring.",
+                  a: "Crime data is public. See the police department's crime map (Henderson Police or LVMPD). Clark County School District lists assigned schools by address, so check zoning with CCSD.",
                 },
               ].map((faq, index) => (
                 <div key={index} className="bg-slate-50 rounded-lg p-6">

@@ -260,7 +260,7 @@ export const aboutCopy = {
   subtitleLeft: `NV License ${LICENSE}`,
   subtitleRight: "Luxury Estate Sales, Leases & Advisory",
   paragraphs: [
-    `${agentInfo.name} built ${siteConfig.name} to specialize in branded marketing geared to families relocating to the Las Vegas Valley, and to facilitate property sales and leases by targeting clients through direct, data-driven marketing through our relationships.`,
+    `${agentInfo.name} built ${siteConfig.name} to specialize in branded marketing geared to buyers relocating to the Las Vegas Valley, and to facilitate property sales and leases by targeting clients through direct, data-driven marketing through our relationships.`,
     "The practice is built on a foundation of cooperation, meticulous preparation, custom marketing target strategies, and dedicated effort — ensuring unparalleled success for its clients.",
     "My approach is built on relationships, access, and targeting. I focus on connecting the right clients with the right properties, leveraging a curated network of buyers, investors, and off-market opportunities. Rather than operating as a traditional listing mill, I work in a more advisory capacity — ensuring each search and each listing is fully aligned before it ever reaches the market.",
     "Much of my work begins before a property is publicly available. I am often engaged by owners and developers early in the process to help position a home for the right audience, ensuring the product, presentation, and strategy resonate with qualified buyers and renters. This allows me to operate with intention, prioritizing access, discretion, and execution.",

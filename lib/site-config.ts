@@ -89,8 +89,6 @@ export const agentStats = {
   servingSince: 2008,
   transactionsClosed: 500,
   volumeClosed: "$127M+",
-  averageRating: 5.0,
-  reviewCount: 50,
 };
 
 export const valuePropositions = {

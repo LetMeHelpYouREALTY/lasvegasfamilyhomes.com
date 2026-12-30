@@ -65,7 +65,7 @@ export const neighborhoodLuxury: Record<string, NeighborhoodLuxuryContent> = {
     slug: "green-valley",
     name: "Green Valley",
     h1: "Green Valley Family Homes",
-    h2: "Established Streets and Private Yards in Henderson",
+    h2: "Mature Landscaping and Private Yards in Henderson",
     h3: "3–5 Bedroom Resale Homes with Patio Space",
     subtitle:
       "Mature trees, sidewalks, and single-family floor plans in Green Valley.",
