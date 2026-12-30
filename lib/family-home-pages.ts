@@ -448,7 +448,7 @@ export const familyHomePages: Record<string, FamilyHomePageContent> = {
     },
     h1: "Client Reviews for Dr. Jan Duffy",
     subtitle:
-      "Read our Google reviews and share yours.",
+      "4.9★ from 51 Realtor.com reviews (December 2026) — read our Google reviews and share yours.",
     heroImage: "/images/hero/reviews.jpg",
     compact: true,
     heroCtas: [
